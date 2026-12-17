@@ -60,11 +60,11 @@ export const VERBS_DEFAULT: VerbDefinition[] = [
 ];
 
 export const CHAR_DEFS = {
-  // Isabel: fotogramas de 44x68 px ampliados x2
+  // Isabel: fotogramas de 132x206 px (tools/importar.py)
   Isabel: {
     prefix: 'isabel',
-    width: 88,
-    height: 136,
+    width: 132,
+    height: 206,
     baseScale: 1.0,
     frames: {
       walk_down: 6, walk_left: 6, walk_right: 6, walk_up: 6,

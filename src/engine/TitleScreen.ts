@@ -35,13 +35,13 @@ export class TitleScreen {
   private plankCache: Map<string, HTMLCanvasElement> = new Map();
 
   constructor() {
-    this.MENU_Y = Math.floor(CONFIG.GAME_HEIGHT * 0.56);
+    this.MENU_Y = Math.floor(CONFIG.GAME_HEIGHT * 0.36);
     this.loadBackground();
   }
 
   private async loadBackground() {
     try {
-      this.bgImage = await ResourceManager.getInstance().loadImage(assetUrl('assets/backgrounds/titulo.png'));
+      this.bgImage = await ResourceManager.getInstance().loadImage(assetUrl('assets/backgrounds/titulo.jpg'));
     } catch {
       // Sin fondo → se pinta gradiente
     }
@@ -93,7 +93,7 @@ export class TitleScreen {
   }
 
   private getButtonRect(i: number) {
-    const cx = 190;
+    const cx = 400;
     const y = this.MENU_Y + i * (this.BTN_H + this.BTN_SPACING);
     return { x: cx - this.BTN_W / 2, y, w: this.BTN_W, h: this.BTN_H };
   }

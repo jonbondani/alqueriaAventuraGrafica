@@ -22,33 +22,31 @@ npm run build     # versión estática en dist/, lista para cualquier hosting
 | Espectro del que hay que huir | Espectro con el que se habla: árbol de diálogo |
 | 40 o 50 habitaciones | 8 localizaciones con puzles encadenados |
 
-El arte sigue la escuela de las aventuras de LucasArts: escenarios densos pintados en vista lateral con punto de fuga, primeros planos que enmarcan la escena, animaciones de ambiente (fuego, agua, pájaros, polvo en la luz, niebla, luciérnagas) y decenas de detalles examinables, paleta limitada con tramado, personaje grande con ciclos de andar, hablar y actuar en cuatro direcciones, escalado por profundidad y música con síntesis FM.
+Los fondos y los personajes son ilustraciones pintadas (en `tools/arte/`), recortadas e integradas con `tools/importar.py`, que también genera las versiones de noche, las máscaras de suelo, el título y las cinemáticas.
 
 ## Localizaciones
 
-Patio, Biblioteca, Aposentos del Marqués, Almazara, Torre de vigía, Jardín, Pozo seco y Cripta.
+Patio, Biblioteca, Jardín de la fuente, Almazara, Torre de vigía y Cripta.
 
 ## Estructura
 
 ```text
 src/scenes/scenes.ts     Escenas, objetos, puzles y diálogos
-src/scenes/detalles.ts   Textos de los rincones examinables de cada escenario
 src/scenes/story.ts      Inventario, combinaciones, cinemáticas, mapa
 src/scenes/variables.ts  Flags del juego
-src/scenes/layout.ts     Coordenadas (generado, no editar)
 src/engine/              Motor TyCAPGE con pequeñas ampliaciones
-tools/                   Generadores de gráficos y sonido (Python)
+tools/                   Importador de arte y generador de sonido (Python)
 ```
 
 ### Regenerar gráficos y sonido
 
-Todos los gráficos se pintan por código (`paint.py`, `deco.py`, `escenas.py`, `personajes.py`, `objetos.py`): se dibuja a 4x, se reduce a 400x225, se limita la paleta y se amplía x2. Las coordenadas de objetos, puertas y zonas salen de los mismos datos con los que se pinta cada escenario, así que nunca se desajustan del dibujo.
-
 ```bash
 pip install numpy pillow
-python3 tools/build.py   # fondos, máscaras, sprites, iconos y src/scenes/layout.ts
-python3 tools/audio.py   # música y efectos (necesita ffmpeg)
+python3 tools/importar.py   # fondos, noche, máscaras, personajes, título y cinemáticas desde tools/arte/
+python3 tools/audio.py      # música y efectos (necesita ffmpeg)
 ```
+
+Para cambiar un escenario basta con sustituir la imagen en `tools/arte/fondos.png` (rejilla 2x3) y volver a ejecutar el script.
 
 ### Ampliaciones al motor
 
@@ -62,15 +60,15 @@ python3 tools/audio.py   # música y efectos (necesita ffmpeg)
 
 <details><summary>Ver los pasos</summary>
 
-1. Biblioteca: coge el candil y el plano, y mira los libros caídos.
-2. Aposentos: tira del retrato y coge la llave.
-3. Biblioteca: usa la llave con el cofre.
-4. Almazara: coge la cuerda y usa el candil con las tinajas. Combina el mechero con el candil.
-5. Torre: coge el engranaje y usa el astrolabio con el pedestal.
-6. Aposentos, de noche: empuja granada, luna, olivo y estrella. Coge el pergamino.
-7. Jardín: usa la cuerda con el pozo, baja y coge el husillo.
-8. Almazara: usa el engranaje y el husillo con la prensa y tira de la palanca.
-9. Cripta: abre el sarcófago, coge el libro, da el pacto al Espectro y usa el libro con el atril.
+1. Biblioteca: mira el libro abierto, coge el plano del escritorio, tira del pendón (llave) y abre el cofre con la llave.
+2. Jardín: coge el candil del banco.
+3. Almazara: coge una cuerda y usa el candil con la tinaja de aceite. Combina el mechero con el candil.
+4. Patio: usa el candil encendido con el pozo y después la cuerda: sale la barra de hierro.
+5. Torre: coge el trinquete y usa la alidada con la esfera armilar. Cae la noche.
+6. Patio, de noche: empuja granada, luna, olivo y estrella en el banco. Coge el pergamino.
+7. Almazara: usa la barra y el trinquete con la prensa y empújala.
+8. Jardín: baja por el pasadizo de la fuente.
+9. Cripta: abre el sarcófago, coge el libro, da el pacto al Espectro y usa el libro con el altar.
 
 </details>
 
