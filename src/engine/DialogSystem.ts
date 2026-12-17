@@ -107,7 +107,7 @@ export class DialogSystem {
 
     if (this.currentText.followPlayer && playerX !== undefined && playerY !== undefined) {
       this.currentText.x = playerX;
-      this.currentText.y = playerY - 100; // Bastante por encima de la cabeza
+      this.currentText.y = playerY - 150; // Bastante por encima de la cabeza
     }
 
     // Seguir al hablante (NPC) si se mueve

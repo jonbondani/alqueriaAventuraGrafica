@@ -287,7 +287,7 @@ export class MapSystem {
       const txtY = dest.mapY;
 
       // Sombra
-      ctx.lineWidth = 4; ctx.strokeStyle = '#ffff00'; ctx.strokeText(label, txtX, txtY);
+      ctx.lineWidth = 4; ctx.strokeStyle = '#f0deb0'; ctx.strokeText(label, txtX, txtY);
 
       // Texto
       if (isCurrent) {

@@ -60,6 +60,7 @@ export class Game {
     this.canvas.width = CONFIG.GAME_WIDTH;
     this.canvas.height = isMobileMode ? CONFIG.GAME_AREA_HEIGHT : CONFIG.GAME_HEIGHT;
     this.ctx = canvas.getContext('2d', { alpha: false })!;
+    this.ctx.imageSmoothingEnabled = false; // pixel art nítido al escalar personajes
 
     this.player = new Player('Isabel');
     this.verbBar = isMobileMode ? new MobileUI() : new VerbBar();
@@ -151,7 +152,7 @@ export class Game {
   /** Callback llamado cuando se carga una escena */
   private onSceneEnter(sceneId: string): void {
     const text = STORY.enterText(sceneId, this.gameState);
-    if (text) this.dialogSystem.showText(text, this.player.x, this.player.y - 100, 4.5, '#ffffff', true);
+    if (text) this.dialogSystem.showText(text, this.player.x, this.player.y - 150, 4.5, '#ffffff', true);
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -190,7 +191,7 @@ export class Game {
       if (travelName) {
         (this as any)._pendingTravelName = undefined;
         const text = I18n.getInstance().t('TRAVELING_TO').replace('{name}', travelName);
-        this.dialogSystem.showText(text, this.player.x, this.player.y - 100, 2, '#ffff55', true);
+        this.dialogSystem.showText(text, this.player.x, this.player.y - 150, 2, '#ffff55', true);
       }
     });
   }
@@ -823,7 +824,7 @@ export class Game {
     const node = this.activeDialogueTree[nodeKey];
     this.verbBar.setDialogue(node.options, (option: DialogueOption) => {
       // La frase del JUGADOR siempre sobre su cabeza (LUCAS)
-      this.dialogSystem.showText(option.text, this.player.x, this.player.y - 100, 2.8, '#ffffff', true);
+      this.dialogSystem.showText(option.text, this.player.x, this.player.y - 150, 2.8, '#ffffff', true);
       setTimeout(() => {
         if (this.currentNpcSpeaker) {
           // Lip-sync: activar animación del NPC mientras habla
@@ -875,7 +876,7 @@ export class Game {
       const desc = item.description
         ? i18n.desc(item.description)
         : `${i18n.msg('DEFAULT_LOOK')}${i18n.itemName(item)}.`;
-      this.dialogSystem.showText(desc, this.player.x, this.player.y - 100, 3.5, '#ffffff', true);
+      this.dialogSystem.showText(desc, this.player.x, this.player.y - 150, 3.5, '#ffffff', true);
     };
 
     this.verbBar.onCraftItems = (itemA: InventoryItem, itemB: InventoryItem) => {
@@ -884,7 +885,7 @@ export class Game {
         remove: (id) => this.verbBar.removeItem(id),
         sound: (s) => AudioSystem.getInstance().playSound(s),
       });
-      this.dialogSystem.showText(text, this.player.x, this.player.y - 100, 3.5, '#ffff55', true);
+      this.dialogSystem.showText(text, this.player.x, this.player.y - 150, 3.5, '#ffff55', true);
     };
   }
 
@@ -993,7 +994,7 @@ export class Game {
         player: this.player,
         inventory: this.verbBar.inventory,
         gameState: this.gameState,
-        showText: (txt: string) => this.dialogSystem.showText(txt, this.player.x, this.player.y - 100, 3.5, '#ffffff', true),
+        showText: (txt: string) => this.dialogSystem.showText(txt, this.player.x, this.player.y - 150, 3.5, '#ffffff', true),
         playSound: (s: string) => AudioSystem.getInstance().playSound(s),
         deleteItem: (id: string) => this.verbBar.removeItem(id),
         addItem: (item: any) => this.verbBar.addItem(item),
@@ -1064,7 +1065,7 @@ export class Game {
           AudioSystem.getInstance().playSound('medal.ogg');
           const i18n = I18n.getInstance();
           const msg = i18n.fmt(i18n.msg('CHAR_SWAP'), i18n.item(newCharId.toLowerCase() === 'gilo' ? 'NPC_GILO' : 'NPC_BART'));
-          this.dialogSystem.showText(msg, this.player.x, this.player.y - 100, 2.5, '#55ffff', true);
+          this.dialogSystem.showText(msg, this.player.x, this.player.y - 150, 2.5, '#55ffff', true);
         }
       };
 
@@ -1073,11 +1074,11 @@ export class Game {
         if (hotspot.actions && hotspot.actions[comboKey]) {
           const action = hotspot.actions[comboKey];
           if (typeof action === 'function') action(actionContext);
-          else if (typeof action === 'string') this.dialogSystem.showText(this.i18nDesc(action), this.player.x, this.player.y - 100, 3.5, '#ffffff', true);
+          else if (typeof action === 'string') this.dialogSystem.showText(this.i18nDesc(action), this.player.x, this.player.y - 150, 3.5, '#ffffff', true);
           this.verbBar.resetAction();
           return;
         } else {
-          this.dialogSystem.showText(I18n.getInstance().msg('DOES_NOT_WORK'), this.player.x, this.player.y - 100, 2.5, '#ffffff', true);
+          this.dialogSystem.showText(I18n.getInstance().msg('DOES_NOT_WORK'), this.player.x, this.player.y - 150, 2.5, '#ffffff', true);
           this.verbBar.resetAction();
           return;
         }
@@ -1087,11 +1088,11 @@ export class Game {
       if (hotspot.actions && hotspot.actions[verbKey]) {
         const action = hotspot.actions[verbKey];
         if (typeof action === 'function') action(actionContext);
-        else if (typeof action === 'string') this.dialogSystem.showText(this.i18nDesc(action), this.player.x, this.player.y - 100, 3.5, '#ffffff', true);
+        else if (typeof action === 'string') this.dialogSystem.showText(this.i18nDesc(action), this.player.x, this.player.y - 150, 3.5, '#ffffff', true);
       } else if (verbKey === 'LOOK AT' && hotspot.description) {
-        this.dialogSystem.showText(this.i18nDesc(hotspot.description), this.player.x, this.player.y - 100, 3.5, '#ffffff', true);
+        this.dialogSystem.showText(this.i18nDesc(hotspot.description), this.player.x, this.player.y - 150, 3.5, '#ffffff', true);
       } else {
-        this.dialogSystem.showText(I18n.getInstance().msg('CANNOT_DO'), this.player.x, this.player.y - 100, 2.5, '#ffffff', true);
+        this.dialogSystem.showText(I18n.getInstance().msg('CANNOT_DO'), this.player.x, this.player.y - 150, 2.5, '#ffffff', true);
       }
 
       this.verbBar.resetAction();
@@ -1277,7 +1278,7 @@ export class Game {
       if (itemCatalogue[itemId]) this.verbBar.addItem(itemCatalogue[itemId]);
     }
 
-    this.dialogSystem.showText(I18n.getInstance().msg('LOAD_SUCCESS'), this.player.x, this.player.y - 100, 3, '#ffff55', true);
+    this.dialogSystem.showText(I18n.getInstance().msg('LOAD_SUCCESS'), this.player.x, this.player.y - 150, 3, '#ffff55', true);
     return true;
   }
 }

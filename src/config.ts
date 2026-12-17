@@ -60,11 +60,11 @@ export const VERBS_DEFAULT: VerbDefinition[] = [
 ];
 
 export const CHAR_DEFS = {
-  // Isabel: 16x24 px de Spectrum (más 1 px de máscara), ampliada x3
+  // Isabel: fotogramas de 44x68 px ampliados x2
   Isabel: {
     prefix: 'isabel',
-    width: 54,
-    height: 78,
+    width: 88,
+    height: 136,
     baseScale: 1.0,
     frames: {
       walk_down: 6, walk_left: 6, walk_right: 6, walk_up: 6,

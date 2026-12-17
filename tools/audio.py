@@ -1,25 +1,26 @@
-"""Banda sonora de 1 bit (onda cuadrada, como el beeper). python3 tools/audio.py"""
+"""Banda sonora con síntesis FM de dos operadores (aire de tarjeta AdLib). python3 tools/audio.py"""
 import numpy as np, wave, subprocess, os
 SR=22050; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','assets','snd'); os.makedirs(OUT,exist_ok=True)
 N={n:i for i,n in enumerate(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'])}
 def hz(s): return 0 if s=='-' else 440*2**((N[s[:-1]]+12*(int(s[-1])-4)-9)/12)
-def sq(f,n,duty=.5,ph=0):
+def fm(f,n,ratio=2.0,idx=1.6,dec=3.0):
     if f==0: return np.zeros(n)
-    t=(np.arange(n)+ph)*f/SR; return np.where(t%1<duty,1.,-1.)
+    t=np.arange(n)/SR; e=np.exp(-t*dec); a=np.minimum(1,t/.012)
+    return np.sin(2*np.pi*f*t+idx*e*np.sin(2*np.pi*f*ratio*t))*a*(.35+.65*e)
+def sq(f,n,duty=.5,ph=0): return fm(f,n,1.0,2.2,6)
 def tune(mel,bass,beat,duty=.35,gap=.12,slice_=.018):
-    """Falso acorde de beeper: se alternan rodajas de melodía y bajo"""
-    out=[]; ph=0
-    for i,(m,l) in enumerate(mel):
-        n=int(beat*l*SR); b=bass[int(sum(x[1] for x in mel[:i]))//4%len(bass)] if bass else '-'
-        a=sq(hz(m),n,duty,ph); bb=sq(hz(b),n,.5,ph)
-        sl=(np.arange(n)//int(slice_*SR))%3==2
-        x=np.where(sl&(hz(b)>0),bb, a if hz(m)>0 else bb*0)
-        env=np.ones(n); g=int(n*gap); env[-g:]=0
-        if hz(m)==0: x=np.where(sl,bb,0)
-        out.append(x*env); ph+=n
-    return np.concatenate(out)
+    """Melodía (timbre de laúd) sobre bajo y quintas sostenidas"""
+    T=int(sum(l for _,l in mel)*beat*SR)+SR; out=np.zeros(T); pos=0
+    for m,l in mel:
+        n=int(beat*l*SR); tail=min(T-pos,n+int(.5*SR))
+        out[pos:pos+tail]+=fm(hz(m),tail,3.0,1.8,3.2 if bass else 1.2)*(.55 if bass else .8); pos+=n
+    if bass:
+        nb=int(beat*4*SR); k=0; pos2=0
+        while pos2<pos:
+            f=hz(bass[k%len(bass)]); n=min(nb,T-pos2); out[pos2:pos2+n]+=fm(f,n,1.0,1.2,1.4)*.42+fm(f*1.5,n,2.0,.6,2.0)*.16; pos2+=nb; k+=1
+    return out[:pos+int(.4*SR)]
 def save(name,x,vol=.28):
-    x=np.convolve(x,np.ones(3)/3,'same')*vol; p=f'/tmp/{name}.wav'
+    x=np.convolve(x/max(1e-6,np.abs(x).max()),np.ones(3)/3,'same')*vol*1.6; p=f'/tmp/{name}.wav'
     w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-c:a','libvorbis','-q:a','3',f'{OUT}/{name}.ogg'],check=True)
 # Título: modo frigio dominante de Mi (aire andalusí)

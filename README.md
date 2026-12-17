@@ -22,7 +22,7 @@ npm run build     # versión estática en dist/, lista para cualquier hosting
 | Espectro del que hay que huir | Espectro con el que se habla: árbol de diálogo |
 | 40 o 50 habitaciones | 8 localizaciones con puzles encadenados |
 
-Se conserva la identidad visual: proyección dimétrica 2:1, dos colores por celda de 8x8 (el "Realismo Atributado" del GDD), paletas por zona (cálida en el patio, ocres en interiores, fría en la cripta y de noche), Isabel en blanco y negro a 16x24 píxeles con máscara, y música de 1 bit.
+El arte sigue la escuela de las aventuras de LucasArts: escenarios pintados en vista lateral con punto de fuga, paleta limitada con tramado, personaje grande con ciclos de andar, hablar y actuar en cuatro direcciones, escalado por profundidad y música con síntesis FM.
 
 ## Localizaciones
 
@@ -41,7 +41,7 @@ tools/                   Generadores de gráficos y sonido (Python)
 
 ### Regenerar gráficos y sonido
 
-Todos los gráficos se modelan en voxels y se convierten a la paleta del Spectrum. Las coordenadas de objetos, puertas y zonas se calculan desde el mismo modelo, así que nunca se desajustan del dibujo.
+Todos los gráficos se pintan por código (`paint.py`, `escenas.py`, `personajes.py`, `objetos.py`): se dibuja a 4x, se reduce a 400x225, se limita la paleta y se amplía x2. Las coordenadas de objetos, puertas y zonas salen de los mismos datos con los que se pinta cada escenario, así que nunca se desajustan del dibujo.
 
 ```bash
 pip install numpy pillow
@@ -76,6 +76,7 @@ python3 tools/audio.py   # música y efectos (necesita ffmpeg)
 
 - Idea, historia y diseño: Daniel López Mesa.
 - Motor: TyCAPGE, de Garba (www.eduardogarbayo.com), portado de PyCAPGE. Apoyo técnico: www.zainder.com. Gráficos del motor original: www.riojawebs.com.
+- Arte y sonido generados por código en `tools/`.
 - Tipografía: VT323 (SIL Open Font License).
 - Licencia: GPLv3, la misma del motor. Ver [LICENSE](LICENSE).
 

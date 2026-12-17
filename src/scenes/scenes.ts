@@ -32,7 +32,7 @@ export function createScenes(
 
   const mk = (room: string, music: string, steps: string, dark = false): Scene => {
     const id = room.toUpperCase();
-    const s = new Scene(id, SCENE_NAMES[id], bg(room), `${room}_bm.png`, [1, 1], [0, 450], [], music, dark);
+    const s = new Scene(id, SCENE_NAMES[id], bg(room), `${room}_bm.png`, [0.8, 1.08], [315, 440], [], music, dark);
     s.stepSoundKey = steps;
     s.onEnter = () => onSceneEnter?.(id);
     s.setGameState(gs);
@@ -74,7 +74,7 @@ export function createScenes(
     }
   });
   zone(patio, 'celosia', 'Celosía', {
-    actions: { 'LOOK AT': 'Una celosía de madera. Desde detrás se veía sin ser visto.', 'OPEN': 'No es una puerta.', 'PUSH': 'Está bien sujeta al muro.' }
+    actions: { 'LOOK AT': 'Una ventana con celosía de madera. Desde detrás se veía sin ser visto.', 'OPEN': 'No es una puerta.', 'PUSH': 'Está bien sujeta al muro.' }
   });
   const azPatio: Record<string, string> = {
     granada: 'Un azulejo con una granada. Es el primero que pisa quien entra desde la biblioteca.',
@@ -112,7 +112,7 @@ export function createScenes(
   });
   spr(bib, 'plano', 'Plano', {
     primaryVerb: 'PICK UP', flagName: 'plano_cogido',
-    actions: { 'LOOK AT': 'Un plano de la finca tirado en el suelo.', 'PICK UP': take(bib, 'plano_cogido', 'mapa', 'Un plano de la alquería. Con esto me muevo rápido (úsalo desde el inventario).') }
+    actions: { 'LOOK AT': 'Un plano de la finca tirado sobre la alfombra.', 'PICK UP': take(bib, 'plano_cogido', 'mapa', 'Un plano de la alquería. Con esto me muevo rápido (úsalo desde el inventario).') }
   });
   const cofre = spr(bib, 'cofre', 'Cofre', {
     primaryVerb: 'OPEN',
@@ -224,7 +224,7 @@ export function createScenes(
   const torre = mk('torre', 'ambiente.ogg', 'step.ogg');
   door(torre, 'patio');
   zone(torre, 'horizonte', 'Horizonte', { actions: { 'LOOK AT': (c: Ctx) => c.showText(c.gameState.noche ? 'La luna menguante sobre la Axarquía. Como en el escudo de la casa.' : 'Viñas, almendros y olivos hasta el mar. Todavía es de día.') } });
-  zone(torre, 'hito', 'Hornacina', { actions: { 'LOOK AT': 'Una hornacina con tejadillo. Los vigías dejaban aquí sus cosas.' } });
+  zone(torre, 'hito', 'Garita', { actions: { 'LOOK AT': (c: Ctx) => c.showText(c.gameState.engranaje_cogido ? 'La garita de los vigías. La hornacina está vacía.' : 'La garita de los vigías. En la hornacina brilla algo metálico.') } });
   zone(torre, 'estrella', 'Estrella del suelo', { actions: { 'LOOK AT': 'Una estrella de ocho puntas dentro de un círculo. Parece un instrumento, no un adorno.', 'PUSH': 'Es parte del suelo.' } });
   zone(torre, 'pedestal', 'Pedestal', {
     primaryVerb: 'LOOK AT',
@@ -237,7 +237,6 @@ export function createScenes(
       }
     }
   });
-  spr(torre, 'hornacina', 'Hornacina', { actions: { 'LOOK AT': (c: Ctx) => c.showText(c.gameState.engranaje_cogido ? 'Vacía.' : 'Dentro brilla algo metálico.') } });
   spr(torre, 'engranaje', 'Engranaje', {
     primaryVerb: 'PICK UP', flagName: 'engranaje_cogido',
     actions: { 'LOOK AT': 'Una rueda dentada de bronce. ¿Qué hace en una torre?', 'PICK UP': take(torre, 'engranaje_cogido', 'engranaje', 'Un engranaje. Alguien lo escondió aquí para que la prensa no volviera a funcionar.') }
@@ -273,6 +272,7 @@ export function createScenes(
       'PUSH': 'Ni con diez como yo.', 'PULL': 'Imposible.', 'OPEN': 'A mano no hay manera. Algo la mueve desde otro sitio.'
     }
   });
+  jar.addAmbient({ imageFile: SP.pozo_brocal.file, x: SP.pozo_brocal.x, y: SP.pozo_brocal.y, scale: 1 });
   jar.addAmbient({ imageFile: SP.agua.file, numFrames: 4, animSpeed: 140, x: SP.agua.x, y: SP.agua.y, scale: 1 });
 
   // ══════════ POZO ══════════
@@ -334,9 +334,9 @@ export function createScenes(
   const f = LAYOUT.fantasma.cripta;
   cri.addHotspot(new Hotspot({
     name: 'espectro', label: 'Espectro del Marqués', imageFile: 'espectro.png', numFrames: 4, animSpeed: 220, x: f[0], y: f[1], scale: 1,
-    walkTo: { x: f[0] + 20, y: f[1] + 34 }, primaryVerb: 'TALK TO', showFlag: 'sarcofago_abierto',
+    walkTo: pt(LAYOUT.fantasma.cripta_at as any), primaryVerb: 'TALK TO', showFlag: 'sarcofago_abierto',
     actions: {
-      'LOOK AT': 'Chambergo, gorguera y unos ojos que son dos agujeros. Es el hombre del retrato.',
+      'LOOK AT': 'Chambergo con pluma, gorguera y unos ojos que son dos agujeros. Es el hombre del retrato.',
       'TALK TO': (c: Ctx) => c.startDialogue(arbol(), 'start', cri.getHotspotByName('espectro')),
       'PUSH': 'Mi mano lo atraviesa. Qué frío.', 'PICK UP': 'No se puede coger a un fantasma.', 'USE': 'No sabría ni por dónde empezar.',
       'GIVE_pacto_ON_espectro': (c: Ctx) => {

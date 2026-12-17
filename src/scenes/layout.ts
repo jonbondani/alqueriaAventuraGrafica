@@ -1,552 +1,501 @@
-// Generado por tools/build.py: coordenadas de pantalla calculadas desde los voxels. No editar a mano.
+// Generado por tools/build.py a partir de los mismos datos con los que se pinta cada escenario. No editar a mano.
 export const LAYOUT = {
- "salas": {},
  "sprites": {
   "candil": {
    "file": "candil.png",
    "frames": 1,
-   "x": 219,
-   "y": 256,
-   "w": 42,
-   "h": 45,
+   "x": 624,
+   "y": 252,
+   "w": 28,
+   "h": 24,
    "at": [
-    280,
-    290
+    620,
+    330
    ]
   },
   "plano": {
    "file": "plano.png",
    "frames": 1,
-   "x": 248,
-   "y": 357,
-   "w": 87,
-   "h": 54,
+   "x": 476,
+   "y": 352,
+   "w": 44,
+   "h": 20,
    "at": [
-    280,
-    330
+    470,
+    370
    ]
   },
   "cofre": {
    "file": "cofre.png",
    "frames": 2,
-   "x": 346,
-   "y": 237,
-   "w": 105,
-   "h": 102,
-   "at": [
-    380,
-    230
-   ]
-  },
-  "saco": {
-   "file": "saco.png",
-   "frames": 1,
-   "x": 584,
-   "y": 318,
-   "w": 135,
-   "h": 84,
-   "at": [
-    520,
-    280
-   ]
-  },
-  "retrato": {
-   "file": "retrato.png",
-   "frames": 1,
-   "x": 344,
-   "y": 147,
-   "w": 63,
-   "h": 105,
-   "at": [
-    360,
-    180
-   ]
-  },
-  "retrato_suelo": {
-   "file": "retrato_suelo.png",
-   "frames": 1,
-   "x": 338,
-   "y": 189,
-   "w": 63,
-   "h": 105,
-   "at": [
-    350,
-    190
-   ]
-  },
-  "llave": {
-   "file": "llave.png",
-   "frames": 1,
-   "x": 346,
-   "y": 123,
-   "w": 33,
-   "h": 57,
+   "x": 372,
+   "y": 314,
+   "w": 68,
+   "h": 52,
    "at": [
     370,
-    180
-   ]
-  },
-  "hueco": {
-   "file": "hueco.png",
-   "frames": 1,
-   "x": 243,
-   "y": 216,
-   "w": 78,
-   "h": 102,
-   "at": [
-    270,
-    220
-   ]
-  },
-  "pacto": {
-   "file": "pacto.png",
-   "frames": 1,
-   "x": 246,
-   "y": 201,
-   "w": 48,
-   "h": 63,
-   "at": [
-    270,
-    220
+    330
    ]
   },
   "cuerda": {
    "file": "cuerda.png",
    "frames": 1,
-   "x": 448,
-   "y": 129,
-   "w": 51,
-   "h": 72,
+   "x": 282,
+   "y": 224,
+   "w": 28,
+   "h": 46,
    "at": [
-    480,
-    260
+    280,
+    330
    ]
   },
   "palanca": {
    "file": "palanca.png",
    "frames": 2,
-   "x": 500,
-   "y": 327,
-   "w": 75,
-   "h": 99,
+   "x": 516,
+   "y": 306,
+   "w": 40,
+   "h": 52,
    "at": [
-    460,
-    300
+    510,
+    330
    ]
   },
   "engranaje_puesto": {
    "file": "engranaje_puesto.png",
    "frames": 1,
-   "x": 634,
-   "y": 266,
-   "w": 63,
-   "h": 63,
+   "x": 560,
+   "y": 208,
+   "w": 32,
+   "h": 32,
    "at": [
-    580,
-    300
+    600,
+    330
    ]
   },
   "husillo_puesto": {
    "file": "husillo_puesto.png",
    "frames": 1,
-   "x": 584,
-   "y": 231,
-   "w": 33,
-   "h": 93,
+   "x": 624,
+   "y": 234,
+   "w": 20,
+   "h": 100,
    "at": [
-    540,
-    290
+    620,
+    330
    ]
   },
   "engranaje": {
    "file": "engranaje.png",
    "frames": 1,
-   "x": 338,
-   "y": 195,
-   "w": 69,
-   "h": 48,
+   "x": 132,
+   "y": 260,
+   "w": 32,
+   "h": 20,
    "at": [
-    330,
-    190
-   ]
-  },
-  "hornacina": {
-   "file": "hornacina.png",
-   "frames": 1,
-   "x": 312,
-   "y": 182,
-   "w": 54,
-   "h": 84,
-   "at": [
-    330,
-    180
+    140,
+    330
    ]
   },
   "astrolabio": {
    "file": "astrolabio.png",
    "frames": 1,
-   "x": 404,
-   "y": 194,
-   "w": 45,
-   "h": 60,
+   "x": 400,
+   "y": 254,
+   "w": 28,
+   "h": 36,
    "at": [
-    430,
-    240
-   ]
-  },
-  "husillo": {
-   "file": "husillo.png",
-   "frames": 1,
-   "x": 351,
-   "y": 378,
-   "w": 102,
-   "h": 69,
-   "at": [
-    340,
-    340
+    400,
+    320
    ]
   },
   "losa": {
    "file": "losa.png",
    "frames": 1,
-   "x": 606,
-   "y": 268,
-   "w": 72,
-   "h": 129,
+   "x": 590,
+   "y": 302,
+   "w": 104,
+   "h": 156,
    "at": [
-    580,
-    260
+    590,
+    330
    ]
   },
   "soga": {
    "file": "soga.png",
    "frames": 1,
-   "x": 286,
-   "y": 280,
-   "w": 15,
-   "h": 75,
+   "x": 242,
+   "y": 397,
+   "w": 8,
+   "h": 28,
    "at": [
-    390,
-    240
+    320,
+    400
    ]
+  },
+  "pozo_brocal": {
+   "file": "pozo_brocal.png",
+   "frames": 1,
+   "x": 242,
+   "y": 396,
+   "w": 108,
+   "h": 100
   },
   "agua": {
    "file": "agua.png",
    "frames": 4,
-   "x": 483,
-   "y": 198,
-   "w": 96,
-   "h": 78
+   "x": 240,
+   "y": 268,
+   "w": 128,
+   "h": 54
+  },
+  "retrato": {
+   "file": "retrato.png",
+   "frames": 1,
+   "x": 280,
+   "y": 224,
+   "w": 52,
+   "h": 68,
+   "at": [
+    280,
+    330
+   ]
+  },
+  "retrato_suelo": {
+   "file": "retrato_suelo.png",
+   "frames": 1,
+   "x": 300,
+   "y": 320,
+   "w": 60,
+   "h": 56,
+   "at": [
+    330,
+    330
+   ]
+  },
+  "llave": {
+   "file": "llave.png",
+   "frames": 1,
+   "x": 280,
+   "y": 184,
+   "w": 14,
+   "h": 26,
+   "at": [
+    280,
+    330
+   ]
+  },
+  "hueco": {
+   "file": "hueco.png",
+   "frames": 1,
+   "x": 454,
+   "y": 236,
+   "w": 88,
+   "h": 80,
+   "at": [
+    450,
+    330
+   ]
+  },
+  "pacto": {
+   "file": "pacto.png",
+   "frames": 1,
+   "x": 454,
+   "y": 220,
+   "w": 28,
+   "h": 20,
+   "at": [
+    450,
+    330
+   ]
+  },
+  "husillo": {
+   "file": "husillo.png",
+   "frames": 1,
+   "x": 508,
+   "y": 392,
+   "w": 52,
+   "h": 20,
+   "at": [
+    480,
+    390
+   ]
   },
   "atril": {
    "file": "atril.png",
    "frames": 1,
-   "x": 410,
-   "y": 390,
-   "w": 81,
-   "h": 96,
+   "x": 652,
+   "y": 380,
+   "w": 44,
+   "h": 60,
    "at": [
-    370,
-    370
-   ]
-  },
-  "libro": {
-   "file": "libro.png",
-   "frames": 1,
-   "x": 417,
-   "y": 282,
-   "w": 78,
-   "h": 54,
-   "at": [
-    510,
-    320
+    610,
+    380
    ]
   },
   "libro_atril": {
    "file": "libro_atril.png",
    "frames": 1,
-   "x": 408,
-   "y": 344,
-   "w": 78,
-   "h": 54,
+   "x": 652,
+   "y": 333,
+   "w": 32,
+   "h": 16,
    "at": [
-    370,
+    610,
+    380
+   ]
+  },
+  "libro": {
+   "file": "libro.png",
+   "frames": 1,
+   "x": 408,
+   "y": 274,
+   "w": 32,
+   "h": 18,
+   "at": [
+    400,
     370
    ]
   },
   "llama1": {
    "file": "llama1.png",
    "frames": 4,
-   "x": 230,
-   "y": 237,
-   "w": 27,
-   "h": 36
+   "x": 248,
+   "y": 182,
+   "w": 16,
+   "h": 24
   },
   "llama2": {
    "file": "llama2.png",
    "frames": 4,
-   "x": 578,
-   "y": 249,
-   "w": 27,
-   "h": 36
-  },
-  "llama3": {
-   "file": "llama3.png",
-   "frames": 4,
-   "x": 224,
-   "y": 258,
-   "w": 27,
-   "h": 36
+   "x": 552,
+   "y": 182,
+   "w": 16,
+   "h": 24
   }
- },
- "mapa": {
-  "PATIO": [
-   411,
-   394
-  ],
-  "BIBLIOTECA": [
-   297,
-   320
-  ],
-  "APOSENTOS": [
-   405,
-   266
-  ],
-  "ALMAZARA": [
-   402,
-   489
-  ],
-  "TORRE": [
-   597,
-   268
-  ],
-  "JARDIN": [
-   324,
-   501
-  ]
  },
  "puertas": {
   "patio": {
    "biblioteca": {
     "rect": {
-     "x": 291,
-     "y": 56,
-     "width": 66,
-     "height": 122
+     "x": 16,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     350,
-     180
+     70,
+     380
     ],
     "spawn": [
-     380,
-     230
+     140,
+     370
     ]
    },
    "aposentos": {
     "rect": {
-     "x": 141,
-     "y": 130,
-     "width": 66,
-     "height": 124
+     "x": 190,
+     "y": 164,
+     "width": 60,
+     "height": 136
     },
     "at": [
-     200,
-     250
+     220,
+     320
     ],
     "spawn": [
-     310,
-     300
-    ]
-   },
-   "almazara": {
-    "rect": {
-     "x": 447,
-     "y": 56,
-     "width": 66,
-     "height": 122
-    },
-    "at": [
-     450,
-     180
-    ],
-    "spawn": [
-     470,
-     240
+     270,
+     330
     ]
    },
    "torre": {
     "rect": {
-     "x": 597,
-     "y": 130,
-     "width": 66,
-     "height": 124
+     "x": 370,
+     "y": 164,
+     "width": 60,
+     "height": 136
     },
     "at": [
-     600,
-     250
+     400,
+     320
     ],
     "spawn": [
-     540,
-     290
+     350,
+     330
+    ]
+   },
+   "almazara": {
+    "rect": {
+     "x": 550,
+     "y": 164,
+     "width": 60,
+     "height": 136
+    },
+    "at": [
+     580,
+     320
+    ],
+    "spawn": [
+     500,
+     330
     ]
    },
    "jardin": {
     "rect": {
-     "x": 504,
-     "y": 312,
-     "width": 81,
-     "height": 52
+     "x": 740,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     530,
-     340
+     730,
+     380
     ],
     "spawn": [
-     490,
-     330
+     600,
+     370
     ]
    }
   },
   "biblioteca": {
    "patio": {
     "rect": {
-     "x": 576,
-     "y": 276,
-     "width": 81,
-     "height": 52
+     "x": 740,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     600,
-     300
+     730,
+     380
     ],
     "spawn": [
-     510,
-     300
-    ]
-   }
-  },
-  "aposentos": {
-   "patio": {
-    "rect": {
-     "x": 432,
-     "y": 348,
-     "width": 81,
-     "height": 52
-    },
-    "at": [
-     460,
-     370
-    ],
-    "spawn": [
-     430,
-     330
+     630,
+     380
     ]
    }
   },
   "almazara": {
    "patio": {
     "rect": {
-     "x": 147,
-     "y": 276,
-     "width": 81,
-     "height": 52
+     "x": 16,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     230,
-     310
+     70,
+     380
     ],
     "spawn": [
-     300,
-     310
+     170,
+     380
     ]
    }
   },
   "torre": {
    "patio": {
     "rect": {
-     "x": 231,
-     "y": 225,
-     "width": 81,
-     "height": 53
+     "x": 740,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     290,
-     250
+     740,
+     380
     ],
     "spawn": [
-     340,
-     250
+     660,
+     370
     ]
    }
   },
   "jardin": {
    "patio": {
     "rect": {
-     "x": 291,
-     "y": 56,
-     "width": 66,
-     "height": 122
+     "x": 16,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     350,
-     180
+     70,
+     380
     ],
     "spawn": [
-     410,
-     220
+     170,
+     380
     ]
    },
    "cripta": {
     "rect": {
-     "x": 582,
-     "y": 132,
-     "width": 78,
-     "height": 126
+     "x": 560,
+     "y": 168,
+     "width": 60,
+     "height": 132
     },
     "at": [
      590,
-     260
+     320
     ],
     "spawn": [
      540,
-     260
+     340
+    ]
+   }
+  },
+  "aposentos": {
+   "patio": {
+    "rect": {
+     "x": 16,
+     "y": 172,
+     "width": 44,
+     "height": 248
+    },
+    "at": [
+     70,
+     380
+    ],
+    "spawn": [
+     160,
+     380
     ]
    }
   },
   "pozo": {
    "jardin": {
     "rect": {
-     "x": 390,
-     "y": 99,
-     "width": 36,
-     "height": 174
+     "x": 362,
+     "y": 60,
+     "width": 24,
+     "height": 292
     },
     "at": [
-     400,
-     280
+     380,
+     360
     ],
     "spawn": [
      400,
-     310
+     390
     ]
    }
   },
   "cripta": {
    "jardin": {
     "rect": {
-     "x": 417,
-     "y": 40,
-     "width": 66,
-     "height": 124
+     "x": 16,
+     "y": 172,
+     "width": 44,
+     "height": 248
     },
     "at": [
-     420,
-     160
+     70,
+     380
     ],
     "spawn": [
-     340,
-     210
+     110,
+     380
     ]
    }
   }
@@ -555,510 +504,500 @@ export const LAYOUT = {
   "patio": {
    "alberca": {
     "rect": {
-     "x": 306,
-     "y": 219,
-     "width": 192,
-     "height": 108
+     "x": 272,
+     "y": 354,
+     "width": 256,
+     "height": 62
     },
     "at": [
-     470,
-     310
+     400,
+     430
     ]
    },
    "celosia": {
     "rect": {
-     "x": 246,
-     "y": 111,
-     "width": 60,
-     "height": 117
+     "x": 292,
+     "y": 156,
+     "width": 36,
+     "height": 56
     },
     "at": [
-     300,
-     230
+     310,
+     320
     ]
    },
    "az_granada": {
     "rect": {
-     "x": 447,
-     "y": 219,
-     "width": 78,
-     "height": 42
+     "x": 136,
+     "y": 330,
+     "width": 48,
+     "height": 20
     },
     "at": [
-     490,
-     240
+     160,
+     340
     ]
    },
    "az_luna": {
     "rect": {
-     "x": 444,
-     "y": 298,
-     "width": 78,
-     "height": 42
+     "x": 616,
+     "y": 330,
+     "width": 48,
+     "height": 20
     },
     "at": [
-     480,
-     320
+     640,
+     340
     ]
    },
    "az_olivo": {
     "rect": {
-     "x": 276,
-     "y": 304,
-     "width": 78,
-     "height": 42
+     "x": 108,
+     "y": 402,
+     "width": 48,
+     "height": 20
     },
     "at": [
-     320,
-     320
+     130,
+     410
     ]
    },
    "az_estrella": {
     "rect": {
-     "x": 288,
-     "y": 220,
-     "width": 78,
-     "height": 42
+     "x": 644,
+     "y": 402,
+     "width": 48,
+     "height": 20
     },
     "at": [
-     330,
-     240
+     670,
+     410
     ]
    }
   },
   "biblioteca": {
    "estanteria1": {
     "rect": {
-     "x": 264,
-     "y": 36,
-     "width": 141,
-     "height": 172
+     "x": 120,
+     "y": 76,
+     "width": 228,
+     "height": 224
     },
     "at": [
-     320,
-     230
+     280,
+     330
     ]
    },
    "estanteria2": {
     "rect": {
-     "x": 399,
-     "y": 36,
-     "width": 141,
-     "height": 172
+     "x": 400,
+     "y": 76,
+     "width": 180,
+     "height": 224
     },
     "at": [
-     460,
-     230
+     490,
+     330
     ]
    },
    "ventana": {
     "rect": {
-     "x": 585,
-     "y": 116,
-     "width": 66,
-     "height": 92
+     "x": 608,
+     "y": 92,
+     "width": 72,
+     "height": 116
     },
     "at": [
-     560,
-     250
+     640,
+     330
     ]
    },
    "mesa": {
     "rect": {
-     "x": 162,
-     "y": 177,
-     "width": 144,
-     "height": 102
+     "x": 592,
+     "y": 236,
+     "width": 112,
+     "height": 64
     },
     "at": [
-     290,
-     290
+     620,
+     330
     ]
    },
    "libros": {
     "rect": {
-     "x": 417,
-     "y": 178,
-     "width": 66,
-     "height": 48
-    },
-    "at": [
-     450,
-     240
-    ]
-   }
-  },
-  "aposentos": {
-   "ventana": {
-    "rect": {
-     "x": 447,
-     "y": 52,
-     "width": 78,
-     "height": 112
-    },
-    "at": [
-     450,
-     190
-    ]
-   },
-   "cama": {
-    "rect": {
-     "x": 483,
-     "y": 111,
-     "width": 198,
-     "height": 198
-    },
-    "at": [
-     510,
-     290
-    ]
-   },
-   "escritorio": {
-    "rect": {
-     "x": 126,
-     "y": 216,
-     "width": 90,
-     "height": 84
+     "x": 192,
+     "y": 300,
+     "width": 76,
+     "height": 24
     },
     "at": [
      230,
-     300
-    ]
-   },
-   "pared": {
-    "rect": {
-     "x": 186,
-     "y": 90,
-     "width": 96,
-     "height": 141
-    },
-    "at": [
-     260,
-     220
-    ]
-   },
-   "az_luna": {
-    "rect": {
-     "x": 237,
-     "y": 102,
-     "width": 42,
-     "height": 60
-    },
-    "at": [
-     270,
-     220
-    ]
-   },
-   "az_granada": {
-    "rect": {
-     "x": 198,
-     "y": 122,
-     "width": 42,
-     "height": 60
-    },
-    "at": [
-     270,
-     220
-    ]
-   },
-   "az_estrella": {
-    "rect": {
-     "x": 237,
-     "y": 141,
-     "width": 42,
-     "height": 60
-    },
-    "at": [
-     270,
-     220
-    ]
-   },
-   "az_olivo": {
-    "rect": {
-     "x": 198,
-     "y": 160,
-     "width": 42,
-     "height": 60
-    },
-    "at": [
-     270,
-     220
+     330
     ]
    }
   },
   "almazara": {
-   "molino": {
+   "tinajas": {
     "rect": {
-     "x": 279,
-     "y": 78,
-     "width": 246,
-     "height": 204
+     "x": 116,
+     "y": 208,
+     "width": 136,
+     "height": 96
     },
     "at": [
-     460,
-     280
+     190,
+     330
+    ]
+   },
+   "molino": {
+    "rect": {
+     "x": 332,
+     "y": 116,
+     "width": 156,
+     "height": 188
+    },
+    "at": [
+     410,
+     330
     ]
    },
    "prensa": {
     "rect": {
-     "x": 504,
-     "y": 108,
-     "width": 156,
-     "height": 189
+     "x": 536,
+     "y": 96,
+     "width": 176,
+     "height": 208
     },
     "at": [
-     540,
-     290
-    ]
-   },
-   "tinajas": {
-    "rect": {
-     "x": 150,
-     "y": 164,
-     "width": 129,
-     "height": 115
-    },
-    "at": [
-     270,
-     270
+     620,
+     330
     ]
    },
    "ventana": {
     "rect": {
-     "x": 132,
-     "y": 135,
+     "x": 408,
+     "y": 76,
      "width": 48,
-     "height": 66
+     "height": 44
     },
     "at": [
-     270,
-     270
+     320,
+     340
     ]
    }
   },
   "torre": {
-   "estrella": {
+   "horizonte": {
     "rect": {
-     "x": 282,
-     "y": 156,
-     "width": 240,
-     "height": 120
+     "x": 200,
+     "y": 80,
+     "width": 524,
+     "height": 100
     },
     "at": [
-     400,
-     250
-    ]
-   },
-   "pedestal": {
-    "rect": {
-     "x": 372,
-     "y": 171,
-     "width": 60,
-     "height": 60
-    },
-    "at": [
-     430,
-     240
+     500,
+     330
     ]
    },
    "hito": {
     "rect": {
-     "x": 246,
-     "y": 54,
-     "width": 96,
-     "height": 135
+     "x": 76,
+     "y": 80,
+     "width": 112,
+     "height": 220
     },
     "at": [
-     330,
-     180
+     140,
+     330
     ]
    },
-   "horizonte": {
+   "estrella": {
     "rect": {
-     "x": 387,
-     "y": -9,
-     "width": 195,
-     "height": 151
+     "x": 280,
+     "y": 344,
+     "width": 240,
+     "height": 64
     },
     "at": [
-     520,
-     190
+     400,
+     420
+    ]
+   },
+   "pedestal": {
+    "rect": {
+     "x": 380,
+     "y": 252,
+     "width": 40,
+     "height": 54
+    },
+    "at": [
+     400,
+     320
     ]
    }
   },
   "jardin": {
    "fuente": {
     "rect": {
-     "x": 396,
-     "y": 66,
-     "width": 174,
-     "height": 165
+     "x": 140,
+     "y": 112,
+     "width": 200,
+     "height": 192
     },
     "at": [
-     430,
-     220
-    ]
-   },
-   "cano": {
-    "rect": {
-     "x": 516,
-     "y": 148,
-     "width": 24,
-     "height": 28
-    },
-    "at": [
-     470,
-     230
+     240,
+     330
     ]
    },
    "pozo": {
     "rect": {
-     "x": 222,
-     "y": 171,
-     "width": 120,
-     "height": 138
+     "x": 192,
+     "y": 316,
+     "width": 100,
+     "height": 84
     },
     "at": [
-     390,
-     240
+     320,
+     400
     ]
    },
    "olivo": {
     "rect": {
-     "x": 342,
-     "y": 210,
-     "width": 132,
-     "height": 189
+     "x": 680,
+     "y": 96,
+     "width": 120,
+     "height": 212
     },
     "at": [
-     510,
-     340
+     700,
+     330
     ]
    },
    "mezquita": {
     "rect": {
-     "x": 555,
-     "y": 90,
-     "width": 129,
+     "x": 492,
+     "y": 40,
+     "width": 196,
      "height": 100
     },
     "at": [
      590,
-     260
+     330
+    ]
+   }
+  },
+  "aposentos": {
+   "ventana": {
+    "rect": {
+     "x": 112,
+     "y": 92,
+     "width": 72,
+     "height": 128
+    },
+    "at": [
+     150,
+     330
+    ]
+   },
+   "escritorio": {
+    "rect": {
+     "x": 112,
+     "y": 236,
+     "width": 96,
+     "height": 64
+    },
+    "at": [
+     170,
+     330
+    ]
+   },
+   "cama": {
+    "rect": {
+     "x": 528,
+     "y": 116,
+     "width": 176,
+     "height": 184
+    },
+    "at": [
+     610,
+     330
+    ]
+   },
+   "pared": {
+    "rect": {
+     "x": 400,
+     "y": 140,
+     "width": 104,
+     "height": 100
+    },
+    "at": [
+     450,
+     330
+    ]
+   },
+   "az_luna": {
+    "rect": {
+     "x": 414,
+     "y": 150,
+     "width": 36,
+     "height": 36
+    },
+    "at": [
+     450,
+     330
+    ]
+   },
+   "az_granada": {
+    "rect": {
+     "x": 458,
+     "y": 150,
+     "width": 36,
+     "height": 36
+    },
+    "at": [
+     450,
+     330
+    ]
+   },
+   "az_estrella": {
+    "rect": {
+     "x": 414,
+     "y": 194,
+     "width": 36,
+     "height": 36
+    },
+    "at": [
+     450,
+     330
+    ]
+   },
+   "az_olivo": {
+    "rect": {
+     "x": 458,
+     "y": 194,
+     "width": 36,
+     "height": 36
+    },
+    "at": [
+     450,
+     330
     ]
    }
   },
   "pozo": {
    "muro": {
     "rect": {
-     "x": 504,
-     "y": 138,
-     "width": 102,
-     "height": 141
+     "x": 472,
+     "y": 140,
+     "width": 120,
+     "height": 120
     },
     "at": [
-     470,
-     310
+     500,
+     370
     ]
    }
   },
   "cripta": {
-   "sarcofago": {
-    "rect": {
-     "x": 327,
-     "y": 178,
-     "width": 180,
-     "height": 142
-    },
-    "at": [
-     510,
-     320
-    ]
-   },
-   "atril": {
-    "rect": {
-     "x": 366,
-     "y": 297,
-     "width": 84,
-     "height": 99
-    },
-    "at": [
-     370,
-     370
-    ]
-   },
    "nichos": {
     "rect": {
-     "x": 114,
-     "y": 87,
-     "width": 180,
-     "height": 180
+     "x": 148,
+     "y": 128,
+     "width": 88,
+     "height": 140
     },
     "at": [
-     260,
-     240
+     190,
+     330
+    ]
+   },
+   "sarcofago": {
+    "rect": {
+     "x": 292,
+     "y": 244,
+     "width": 216,
+     "height": 108
+    },
+    "at": [
+     400,
+     370
     ]
    }
   }
  },
- "inicio": [
-  380,
-  360
- ],
  "centro": {
   "patio": [
-   460,
-   330
+   310,
+   340
   ],
   "biblioteca": [
-   410,
-   300
-  ],
-  "aposentos": [
    400,
-   290
+   380
   ],
   "almazara": [
-   380,
-   310
+   400,
+   380
   ],
   "torre": [
-   400,
-   260
+   480,
+   340
   ],
   "jardin": [
-   480,
-   260
+   420,
+   380
+  ],
+  "aposentos": [
+   380,
+   380
   ],
   "pozo": [
    400,
-   320
+   390
   ],
   "cripta": [
-   340,
-   330
+   220,
+   390
   ]
  },
  "fantasma": {
-  "patio": [
-   402,
-   177
-  ],
-  "jardin": [
-   294,
-   213
-  ],
-  "almazara": [
-   498,
-   345
-  ],
-  "aposentos": [
-   264,
-   234
-  ],
   "cripta": [
-   530,
-   310
+   552,
+   380
+  ],
+  "cripta_at": [
+   500,
+   380
+  ]
+ },
+ "inicio": [
+  400,
+  430
+ ],
+ "mapa": {
+  "PATIO": [
+   400,
+   300
+  ],
+  "BIBLIOTECA": [
+   236,
+   376
+  ],
+  "APOSENTOS": [
+   236,
+   200
+  ],
+  "ALMAZARA": [
+   492,
+   376
+  ],
+  "TORRE": [
+   580,
+   192
+  ],
+  "JARDIN": [
+   392,
+   480
   ]
  }
 } as const;

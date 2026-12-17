@@ -7,8 +7,8 @@ export class Player {
   public charId: string = 'Isabel';
   public x: number = 400;
   public y: number = 350;
-  public width: number = 54;
-  public height: number = 78;
+  public width: number = 88;
+  public height: number = 136;
   public baseScale: number = 1.0;
   public currentScale: number = 1.0;
   
