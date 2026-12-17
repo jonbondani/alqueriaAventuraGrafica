@@ -239,8 +239,10 @@ export class I18n {
   private ready = false;
 
   private constructor() {
-    const saved = localStorage.getItem('pycapge_lang');
-    if (saved) this.currentLocale = saved;
+    try {
+      const saved = localStorage.getItem('pycapge_lang');
+      if (saved) this.currentLocale = saved;
+    } catch { /* almacenamiento no disponible */ }
   }
 
   public static getInstance(): I18n {
@@ -283,7 +285,7 @@ export class I18n {
     if (!this.tables[locale]) return;
     if (this.currentLocale === locale) return;
     this.currentLocale = locale;
-    localStorage.setItem('pycapge_lang', locale);
+    try { localStorage.setItem('pycapge_lang', locale); } catch { /* sin almacenamiento */ }
     this.onLocaleChange?.(locale);
   }
 
