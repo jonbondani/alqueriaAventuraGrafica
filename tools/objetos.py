@@ -89,6 +89,76 @@ SPR={'candil':(14,12,[o_candil]),'plano':(22,10,[o_plano]),'cofre':(34,26,[lambd
  'husillo':(26,10,[o_husillo_h]),'losa':(52,78,[o_losa]),'pozo_brocal':(54,50,[o_brocal]),'soga':(4,14,[o_soga]),'agua':(64,27,[lambda p,i=i:o_agua(p,i) for i in range(4)]),
  'atril':(22,30,[o_atril]),'libro':(16,9,[o_libro]),'libro_atril':(16,8,[o_libro_abierto]),'llama1':(8,12,[lambda p,i=i:o_llama(p,i) for i in range(4)])}
 SPR['llama2']=SPR['llama1']
+# ───────── Animaciones de ambiente ─────────
+def a_bandera(p,i):
+    q=[(0,1+1.2*math.sin(i*1.57))]+[(x,2+1.6*math.sin(x*.55+i*1.57)*(x/15)) for x in range(1,16)]; p.poly(q+[(x,y+5.6-x*.12) for x,y in reversed(q)],(196,44,40)); p.ell(5,4.6+.8*math.sin(2.7+i*1.57),1.5,1.5,(244,220,110))
+def a_pajaro(p,i): w=[-2.6,-.6,2.2,-.6][i]; p.line([(0,3+w),(4,3),(5,3.6),(6,3),(10,3+w)],(30,26,36),1.1); p.ell(5,3.4,1.5,1,(30,26,36))
+def a_murcielago(p,i): w=[-2.4,0,2.4,0][i]; p.poly([(0,3+w),(3,2.4),(5,3.4),(6,1.6),(7,3.4),(9,2.4),(12,3+w),(9,4.6),(6,5.6),(3,4.6)],(24,16,34))
+def a_chorro(p,i):
+    p.line([(4,14),(4,4+i%2)],(214,240,250),1.2,230)
+    for k,s in((-1,1),(1,1)): p.line([(4,4),(4+k*(2+i%2),3),(4+k*(3.4),8+i)],(180,226,244),.8,200)
+    p.ell(4,13.4,2.6+(i%2)*.8,.8,(244,252,255),180)
+def a_brillo(p,i):
+    r=random.Random(i*7+1)
+    for _ in range(9): x,y=r.uniform(8,88),r.uniform(2,17); p.line([(x,y),(x+r.uniform(4,9),y)],(255,255,255),.7,r.randint(90,190))
+def a_gato(p,i):
+    p.ell(9,6.4,7,3.4,(214,140,70)); p.ell(4,4.6,3,2.6,(226,156,84)); p.poly([(1.6,3),(2.4,.6),(3.8,2.6)],(214,140,70)); p.poly([(4.4,2.6),(5.8,.6),(6.4,3)],(214,140,70)); p.line([(2.6,4.8),(3.6,4.8)],(40,24,20),.5)
+    for x in(8,11,13.6): p.line([(x,3.6),(x+.6,6)],(170,96,44),.8)
+    t=[(16,7),(17.4,5.4),(17,3.6)] if i==1 else ([(16,7),(17.6,6.6),(18,5)] if i==3 else [(15,8),(17,8.4),(17.8,7.6)]); p.line(t,(196,120,60),1.2)
+def a_canario(p,i): y=[0,-1][i]; p.ell(3,3.6+y,2,1.6,(250,220,60)); p.ell(4.4,2.2+y,1.2,1.2,(250,230,90)); p.poly([(5.4,2.2+y),(6,2.5+y),(5.4,2.8+y)],(230,120,40)); p.rect(4.5,1.9+y,4.9,2.3+y,(20,20,20))
+def flames(p,i,w,h,n=3):
+    r=random.Random(i*13+int(w))
+    for c,sc in(((226,70,24),1),((255,160,40),.72),((255,236,140),.42)):
+        for k in range(n):
+            cx=w/2+(k-(n-1)/2)*w/(n+.6); hh=h*sc*r.uniform(.6,1); ww=w/(n*1.5)*sc
+            p.poly([(cx-ww,h)]+[(cx+math.sin(t*1.7+i+k)*ww*.5*(1-t/6),h-hh*t/6) for t in range(1,7)]+[(cx+ww,h)],c,235)
+def a_polvo(p,i):
+    r=random.Random(5)
+    for k in range(22): x,y=r.uniform(2,58),r.uniform(0,90); yy=(y+i*15*(.5+r.random()))%90; p.ell(x+2*math.sin(i+k),yy,.55,.55,(255,244,200),r.randint(90,200))
+def a_velas(p,i):
+    for k,x in enumerate((3,15,27,39)): s=[0,.5,0,-.5][(i+k)%4]; p.ell(x,4,2.6,3.4,(255,170,60),90,blur=.5); p.poly([(x-1,6.6),(x+s,1+(i+k)%2),(x+1,6.6)],(255,210,90)); p.ell(x,5.6,.5,.9,(255,250,220))
+def a_velas3(p,i):
+    for k,x in enumerate((3,10.5,18)): s=[0,.5,0,-.5][(i+k)%4]; p.ell(x,4,2.4,3.2,(255,170,60),90,blur=.5); p.poly([(x-1,6.6),(x+s,1+(i+k)%2),(x+1,6.6)],(255,210,90))
+def a_pendulo(p,i): x=3+[-1.8,0,1.8,0][i]; p.line([(3,0),(x,11)],(190,150,60),.6); p.ell(x,11.6,1.8,1.8,(226,186,70))
+def a_raton(p,i): p.ell(5,3,3.2,1.7,(120,112,116)); p.ell(1.6,2.6,1.5,1.2,(132,124,128)); p.ell(2.2,1.3,.8,.8,(170,140,140)); p.line([(8,3.2),(10,2.4+i%2)],(150,120,120),.5); p.rect(3+i%2,4.2,3.8+i%2,5,(90,84,88)); p.rect(6-i%2,4.2,6.8-i%2,5,(90,84,88)); p.rect(.8,2.4,1.2,2.8,(10,10,10))
+def a_gota(p,i):
+    if i<5: p.ell(2,2+i*5,.8,1.3,(200,224,255),230)
+    else: p.line([(.4,25),(1.2,23.4)],(200,224,255),.5,220); p.line([(3.6,25),(2.8,23.4)],(200,224,255),.5,220)
+def a_onda(p,i):
+    from PIL import ImageChops
+    rx=2+i*1.5; a=max(0,220-i*38); p.put(ImageChops.subtract(p.mask(ell=(10,3,rx,rx*.3)),p.mask(ell=(10,3,rx-.7,rx*.3-.35))),(200,224,255),a)
+def a_ciguena(p,i):
+    for k in range(9): p.line([(1+k*1.6,19-(k%3)*.6),(4+k*1.5,17+(k%2))],(110,80,50),.9)
+    p.ell(8,13,4.4,3.2,(244,244,240)); p.poly([(3,12),(7,11),(8,15),(4,15.4)],(30,26,30)); h=[(12,5),(12.6,4.6),(13,5.4),(12.6,4.6)][i]
+    p.line([(10,11.4),h],(244,244,240),1.5); p.ell(h[0],h[1]-.6,1.3,1.2,(244,244,240)); p.line([(h[0]+1,h[1]-.4),(h[0]+4.4,h[1]+(1 if i==2 else .2))],(214,60,40),.8); p.line([(7.6,16),(7.6,18)],(214,60,40),.6); p.line([(9,16),(9,18)],(214,60,40),.6)
+def a_paloma(p,i): d=[0,1.6,0,0][i]; p.ell(4,3.4,2.8,1.9,(150,156,170)); p.ell(1.6+d*.2,2+d,1.2,1.2,(120,130,150)); p.line([(6.4,3.4),(8,2.6)],(110,116,130),.9); p.line([(3.6,5),(3.6,6)],(214,90,80),.4); p.line([(4.8,5),(4.8,6)],(214,90,80),.4)
+def a_mariposa(p,i):
+    w=2.6 if i==0 else 1; c=(250,160,40)
+    p.poly([(3,3),(3-w,.6),(3-w,5.4)],c); p.poly([(3,3),(3+w,.6),(3+w,5.4)],c); p.line([(3,1.4),(3,4.8)],(30,20,20),.5)
+def a_luciernagas(p,i):
+    r=random.Random(9)
+    for k in range(16):
+        x,y=r.uniform(4,196),r.uniform(4,56)
+        if (k+i)%3: p.ell(x+2*math.sin(i+k),y+math.cos(i*.9+k),.7,.7,(220,255,120),230); p.ell(x+2*math.sin(i+k),y+math.cos(i*.9+k),2.2,2.2,(200,255,100),50)
+def a_niebla(p,i):
+    r=random.Random(4)
+    for _ in range(9): p.ell(r.uniform(20,180),r.uniform(8,16),r.uniform(18,36),r.uniform(3,6),(200,204,240),46,blur=4)
+def a_ojos(p,i):
+    if i not in(2,): p.ell(2,1.5,1,1,(255,220,90)); p.ell(6,1.5,1,1,(255,220,90))
+def a_humo(p,i): p.line([(5+1.6*math.sin(t*.9+i*1.57)*(t/8),26-t*3.2) for t in range(9)],(210,206,230),1.1,110,blur=.5)
+AMB={'bandera':(16,10,4,a_bandera),'pajaro':(10,7,4,a_pajaro),'murcielago':(12,7,4,a_murcielago),'chorro':(8,14,4,a_chorro),'brillo':(96,20,4,a_brillo),'gato':(19,10,4,a_gato),'canario':(7,6,2,a_canario),
+ 'fuego':(22,17,4,lambda p,i:flames(p,i,22,17,3)),'fuego_s':(8,11,4,lambda p,i:flames(p,i,8,11,1)),'polvo':(60,90,6,a_polvo),'velas':(42,8,4,a_velas),'fg_velas3':(21,8,4,a_velas3),'fg_vela':(6,8,4,lambda p,i:flames(p,i,6,8,1)),
+ 'pendulo':(6,14,4,a_pendulo),'raton':(11,6,2,a_raton),'gota':(4,26,6,a_gota),'onda':(20,6,6,a_onda),'ciguena':(18,20,4,a_ciguena),'paloma':(9,7,4,a_paloma),'mariposa':(6,6,2,a_mariposa),
+ 'luciernagas':(200,60,6,a_luciernagas),'niebla':(200,24,1,a_niebla),'ojos':(8,3,6,a_ojos),'humo':(10,27,4,a_humo)}
+SOFT={'chorro','brillo','polvo','gota','onda','luciernagas','niebla','humo','agua'}
+def make_ambient(out):
+    L={}
+    for n,(w,h,k,f) in AMB.items():
+        fr=[]
+        for i in range(k):
+            p=P(w,h,8); f(p,i); fr.append(soft(p) if n in SOFT else sprite(p,colors=12,outline=None))
+        sheet(fr,f'{out}/{n}.png'); L[n]=(w,h,k)
+    return L
 def make_sprites(out):
     L={}
     for n,(w,h,fs) in SPR.items():

@@ -7,6 +7,7 @@ import { Scene } from '../engine/Scene';
 import { DialogueTree, HotspotActionContext as Ctx, HotspotConfig } from '../types';
 import { LAYOUT } from './layout';
 import { ITEMS, SCENE_NAMES } from './story';
+import { DETALLES } from './detalles';
 
 const SP = LAYOUT.sprites as Record<string, any>;
 const ZN = LAYOUT.zonas as Record<string, Record<string, any>>;
@@ -37,6 +38,16 @@ export function createScenes(
     s.onEnter = () => onSceneEnter?.(id);
     s.setGameState(gs);
     scenes[id] = s;
+    // Animaciones de ambiente y primer plano
+    for (const a of ((LAYOUT.ambiente as any)[room] || []) as any[]) {
+      s.addAmbient({ imageFile: a.file, numFrames: a.frames, animSpeed: a.speed, x: a.x, y: a.y, scale: 1, moveTo: a.moveTo ? pt(a.moveTo) : undefined, moveSpeed: a.moveSpeed, loopMove: true, showFlag: a.show, hideFlag: a.hide });
+    }
+    // Detalles del decorado que se pueden examinar
+    const dz = (LAYOUT.detalles as any)[room] || {};
+    for (const d of DETALLES[room] || []) {
+      const z = dz[d.key];
+      if (z) s.addHotspot(new Hotspot({ name: d.key, label: d.label, ...z.rect, walkTo: pt(z.at), primaryVerb: 'LOOK AT', actions: d.actions }));
+    }
     return s;
   };
   // Zona invisible (parte del decorado)
@@ -175,7 +186,7 @@ export function createScenes(
   // ══════════ ALMAZARA ══════════
   const alm = mk('almazara', 'ambiente.ogg', 'step.ogg');
   door(alm, 'patio');
-  zone(alm, 'ventana', 'Ventanuco', { actions: { 'LOOK AT': 'Un ventanuco alto para ventilar el olor a alpechín.' } });
+  zone(alm, 'ventana', 'Ventanuco', { actions: { 'LOOK AT': 'Un ventanuco alto. Por ahí entra la única luz de la almazara.' } });
   zone(alm, 'molino', 'Molino de piedra', { actions: { 'LOOK AT': 'El alfarje: la piedra que molía la aceituna.', 'PUSH': 'Haría falta una mula.', 'USE': 'Sin mula y sin aceitunas, poco voy a moler.' } });
   zone(alm, 'tinajas', 'Tinajas', {
     actions: {
@@ -272,8 +283,6 @@ export function createScenes(
       'PUSH': 'Ni con diez como yo.', 'PULL': 'Imposible.', 'OPEN': 'A mano no hay manera. Algo la mueve desde otro sitio.'
     }
   });
-  jar.addAmbient({ imageFile: SP.pozo_brocal.file, x: SP.pozo_brocal.x, y: SP.pozo_brocal.y, scale: 1 });
-  jar.addAmbient({ imageFile: SP.agua.file, numFrames: 4, animSpeed: 140, x: SP.agua.x, y: SP.agua.y, scale: 1 });
 
   // ══════════ POZO ══════════
   const pozo = mk('pozo', 'cripta.ogg', 'step.ogg', true);
@@ -348,7 +357,6 @@ export function createScenes(
       'USE_pacto_ON_espectro': 'Mejor se lo doy.',
     }
   }));
-  for (const k of ['llama1', 'llama2']) cri.addAmbient({ imageFile: SP[k].file, numFrames: 4, animSpeed: 110, x: SP[k].x, y: SP[k].y, scale: 1 });
 
   return scenes;
 }

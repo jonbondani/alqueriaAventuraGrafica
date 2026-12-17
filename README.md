@@ -22,7 +22,7 @@ npm run build     # versión estática en dist/, lista para cualquier hosting
 | Espectro del que hay que huir | Espectro con el que se habla: árbol de diálogo |
 | 40 o 50 habitaciones | 8 localizaciones con puzles encadenados |
 
-El arte sigue la escuela de las aventuras de LucasArts: escenarios pintados en vista lateral con punto de fuga, paleta limitada con tramado, personaje grande con ciclos de andar, hablar y actuar en cuatro direcciones, escalado por profundidad y música con síntesis FM.
+El arte sigue la escuela de las aventuras de LucasArts: escenarios densos pintados en vista lateral con punto de fuga, primeros planos que enmarcan la escena, animaciones de ambiente (fuego, agua, pájaros, polvo en la luz, niebla, luciérnagas) y decenas de detalles examinables, paleta limitada con tramado, personaje grande con ciclos de andar, hablar y actuar en cuatro direcciones, escalado por profundidad y música con síntesis FM.
 
 ## Localizaciones
 
@@ -32,6 +32,7 @@ Patio, Biblioteca, Aposentos del Marqués, Almazara, Torre de vigía, Jardín, P
 
 ```text
 src/scenes/scenes.ts     Escenas, objetos, puzles y diálogos
+src/scenes/detalles.ts   Textos de los rincones examinables de cada escenario
 src/scenes/story.ts      Inventario, combinaciones, cinemáticas, mapa
 src/scenes/variables.ts  Flags del juego
 src/scenes/layout.ts     Coordenadas (generado, no editar)
@@ -41,7 +42,7 @@ tools/                   Generadores de gráficos y sonido (Python)
 
 ### Regenerar gráficos y sonido
 
-Todos los gráficos se pintan por código (`paint.py`, `escenas.py`, `personajes.py`, `objetos.py`): se dibuja a 4x, se reduce a 400x225, se limita la paleta y se amplía x2. Las coordenadas de objetos, puertas y zonas salen de los mismos datos con los que se pinta cada escenario, así que nunca se desajustan del dibujo.
+Todos los gráficos se pintan por código (`paint.py`, `deco.py`, `escenas.py`, `personajes.py`, `objetos.py`): se dibuja a 4x, se reduce a 400x225, se limita la paleta y se amplía x2. Las coordenadas de objetos, puertas y zonas salen de los mismos datos con los que se pinta cada escenario, así que nunca se desajustan del dibujo.
 
 ```bash
 pip install numpy pillow
@@ -51,6 +52,7 @@ python3 tools/audio.py   # música y efectos (necesita ffmpeg)
 
 ### Ampliaciones al motor
 
+- `showFlag` y `hideFlag` en las animaciones de ambiente (animales de día, luciérnagas de noche).
 - `showFlag` en los hotspots (visible solo con un flag activo) y `flag` y `walkTo` en las salidas.
 - `Scene.setBackground()` para cambiar el decorado en caliente (día/noche, sarcófago).
 - `goTo()` y `hasItem()` en el contexto de las acciones.

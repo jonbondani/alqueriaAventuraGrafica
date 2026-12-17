@@ -27,6 +27,8 @@ export class AmbientAnimation {
   public moveTo?: Point;
   public moveSpeed: number;
   public loopMove: boolean;
+  public showFlag?: string;
+  public hideFlag?: string;
 
   private currentFrame: number = 0;
   private animTimer: number = 0;
@@ -50,6 +52,8 @@ export class AmbientAnimation {
     this.moveTo = cfg.moveTo;
     this.moveSpeed = cfg.moveSpeed || 80;
     this.loopMove = cfg.loopMove !== undefined ? cfg.loopMove : true;
+    this.showFlag = cfg.showFlag;
+    this.hideFlag = cfg.hideFlag;
 
     this.loadImage();
   }
@@ -430,6 +434,8 @@ export class Scene {
     const elements: RenderElement[] = [];
 
     for (const amb of this.ambientAnims) {
+      if (amb.showFlag && !this.gameState?.[amb.showFlag]) continue;
+      if (amb.hideFlag && this.gameState?.[amb.hideFlag]) continue;
       elements.push({
         y: amb.y,
         draw: () => amb.draw(ctx, this.cameraX)

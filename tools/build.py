@@ -10,7 +10,11 @@ def bg(name,fn,*a):
     if m.get('sky'):
         u=sky(400,225,m['sky'],horizon=150)
         if m['sky']=='night': moon(u,*m.get('moon',(60,26,11)))
-    x2(pixelize(p.flat(u))).save(f'{BG}/{name}.png'); return m
+    x2(pixelize(p.flat(u),128)).save(f'{BG}/{name}.png')
+    if m.get('fg') is not None:
+        f=np.asarray(m['fg'].im.resize((400,225),Image.BOX)).copy(); f[...,3]=np.where(f[...,3]>=128,255,0); f[...,:3]=np.asarray(pixelize(Image.fromarray(f[...,:3]),24,0))
+        x2(Image.fromarray(f,'RGBA')).save(f'{HS}/fg_{name.split("_")[0]}.png')
+    return m
 META={}
 for n in('patio','biblioteca','almazara','torre','jardin'): META[n]=bg(n,getattr(escenas,n),False); bg(n+'_noche',getattr(escenas,n),True)
 META['aposentos']=bg('aposentos',escenas.aposentos,False); bg('aposentos_abierto_noche',escenas.aposentos,True)
@@ -35,14 +39,25 @@ for n,m in META.items():
 def near(n,x,y):
     q=NODES[n]; i=((q[:,0]-x*2)**2+((q[:,1]-y*2)*1.4)**2).argmin(); return [int(q[i,0]),int(q[i,1])]
 def rect(r): return dict(x=round(r[0]*2),y=round(r[1]*2),width=round((r[2]-r[0])*2),height=round((r[3]-r[1])*2))
-SZ=objetos.make_sprites(HS); personajes.isabel(IT); personajes.espectro(f'{HS}/espectro.png')
+SZ=objetos.make_sprites(HS); AZ=objetos.make_ambient(HS); personajes.isabel(IT); personajes.espectro(f'{HS}/espectro.png')
 for n,f in objetos.ICONS.items(): objetos.icon(f,f'{OB}/{n}.png')
-LAY=dict(sprites={},puertas={},zonas={},centro={},fantasma={})
+LAY=dict(sprites={},puertas={},zonas={},detalles={},ambiente={},centro={},fantasma={})
 for n,m in META.items():
     LAY['centro'][n]=near(n,*m['centro'])
     LAY['zonas'][n]={k:dict(rect=rect(z['rect']),at=near(n,*z['at'])) for k,z in m['zonas'].items()}
+    LAY['detalles'][n]={k:dict(rect=rect(z['rect']),at=near(n,*z['at'])) for k,z in m['det'].items()}
+    am=[]
+    for e in m['amb']:
+        w,h,fr=(AZ.get(e['name']) or SZ[e['name']]); q=dict(file=e['name']+'.png',frames=fr,speed=e.get('speed',160),x=round(e['x']*2),y=round(e['y']*2))
+        if 'to' in e: q['moveTo']=[e['to'][0]*2,e['to'][1]*2]; q['moveSpeed']=e.get('mv',40)*2
+        for k in('show','hide'):
+            if k in e: q[k]=e[k]
+        am.append(q)
+    if m.get('fg') is not None: am.append(dict(file=f'fg_{n}.png',frames=1,speed=1000,x=400,y=460))
+    LAY['ambiente'][n]=am
     LAY['puertas'][n]={k:dict(rect=rect(z['rect']),at=near(n,*z['at'])) for k,z in m['puertas'].items()}
     for k,v in m['sprites'].items():
+        if k not in SZ: continue
         w,h,fr=SZ[k]; e=dict(file=f'{k}.png',frames=fr,x=round(v[0]*2),y=round(v[1]*2),w=w*2,h=h*2)
         if len(v)>2: e['at']=near(n,*v[2])
         LAY['sprites'][k]=e

@@ -4,7 +4,7 @@ export const LAYOUT = {
   "candil": {
    "file": "candil.png",
    "frames": 1,
-   "x": 624,
+   "x": 628,
    "y": 252,
    "w": 28,
    "h": 24,
@@ -17,7 +17,7 @@ export const LAYOUT = {
    "file": "plano.png",
    "frames": 1,
    "x": 476,
-   "y": 352,
+   "y": 356,
    "w": 44,
    "h": 20,
    "at": [
@@ -52,7 +52,7 @@ export const LAYOUT = {
   "palanca": {
    "file": "palanca.png",
    "frames": 2,
-   "x": 516,
+   "x": 520,
    "y": 306,
    "w": 40,
    "h": 52,
@@ -77,7 +77,7 @@ export const LAYOUT = {
    "file": "husillo_puesto.png",
    "frames": 1,
    "x": 624,
-   "y": 234,
+   "y": 236,
    "w": 20,
    "h": 100,
    "at": [
@@ -133,26 +133,10 @@ export const LAYOUT = {
     400
    ]
   },
-  "pozo_brocal": {
-   "file": "pozo_brocal.png",
-   "frames": 1,
-   "x": 242,
-   "y": 396,
-   "w": 108,
-   "h": 100
-  },
-  "agua": {
-   "file": "agua.png",
-   "frames": 4,
-   "x": 240,
-   "y": 268,
-   "w": 128,
-   "h": 54
-  },
   "retrato": {
    "file": "retrato.png",
    "frames": 1,
-   "x": 280,
+   "x": 282,
    "y": 224,
    "w": 52,
    "h": 68,
@@ -169,14 +153,14 @@ export const LAYOUT = {
    "w": 60,
    "h": 56,
    "at": [
-    330,
+    340,
     330
    ]
   },
   "llave": {
    "file": "llave.png",
    "frames": 1,
-   "x": 280,
+   "x": 282,
    "y": 184,
    "w": 14,
    "h": 26,
@@ -213,7 +197,7 @@ export const LAYOUT = {
    "file": "husillo.png",
    "frames": 1,
    "x": 508,
-   "y": 392,
+   "y": 396,
    "w": 52,
    "h": 20,
    "at": [
@@ -256,22 +240,6 @@ export const LAYOUT = {
     400,
     370
    ]
-  },
-  "llama1": {
-   "file": "llama1.png",
-   "frames": 4,
-   "x": 248,
-   "y": 182,
-   "w": 16,
-   "h": 24
-  },
-  "llama2": {
-   "file": "llama2.png",
-   "frames": 4,
-   "x": 552,
-   "y": 182,
-   "w": 16,
-   "h": 24
   }
  },
  "puertas": {
@@ -529,7 +497,7 @@ export const LAYOUT = {
    "az_granada": {
     "rect": {
      "x": 136,
-     "y": 330,
+     "y": 334,
      "width": 48,
      "height": 20
     },
@@ -541,7 +509,7 @@ export const LAYOUT = {
    "az_luna": {
     "rect": {
      "x": 616,
-     "y": 330,
+     "y": 334,
      "width": 48,
      "height": 20
     },
@@ -578,25 +546,25 @@ export const LAYOUT = {
   "biblioteca": {
    "estanteria1": {
     "rect": {
-     "x": 120,
-     "y": 76,
-     "width": 228,
-     "height": 224
+     "x": 208,
+     "y": 80,
+     "width": 140,
+     "height": 220
     },
     "at": [
-     280,
+     290,
      330
     ]
    },
    "estanteria2": {
     "rect": {
      "x": 400,
-     "y": 76,
-     "width": 180,
-     "height": 224
+     "y": 80,
+     "width": 160,
+     "height": 220
     },
     "at": [
-     490,
+     480,
      330
     ]
    },
@@ -628,11 +596,11 @@ export const LAYOUT = {
     "rect": {
      "x": 192,
      "y": 300,
-     "width": 76,
+     "width": 88,
      "height": 24
     },
     "at": [
-     230,
+     240,
      330
     ]
    }
@@ -666,7 +634,7 @@ export const LAYOUT = {
     "rect": {
      "x": 536,
      "y": 96,
-     "width": 176,
+     "width": 184,
      "height": 208
     },
     "at": [
@@ -682,7 +650,7 @@ export const LAYOUT = {
      "height": 44
     },
     "at": [
-     320,
+     340,
      340
     ]
    }
@@ -690,10 +658,10 @@ export const LAYOUT = {
   "torre": {
    "horizonte": {
     "rect": {
-     "x": 200,
-     "y": 80,
-     "width": 524,
-     "height": 100
+     "x": 268,
+     "y": 112,
+     "width": 452,
+     "height": 68
     },
     "at": [
      500,
@@ -703,9 +671,9 @@ export const LAYOUT = {
    "hito": {
     "rect": {
      "x": 76,
-     "y": 80,
+     "y": 176,
      "width": 112,
-     "height": 220
+     "height": 124
     },
     "at": [
      140,
@@ -764,10 +732,10 @@ export const LAYOUT = {
    },
    "olivo": {
     "rect": {
-     "x": 680,
-     "y": 96,
-     "width": 120,
-     "height": 212
+     "x": 692,
+     "y": 88,
+     "width": 108,
+     "height": 224
     },
     "at": [
      700,
@@ -790,10 +758,10 @@ export const LAYOUT = {
   "aposentos": {
    "ventana": {
     "rect": {
-     "x": 112,
-     "y": 92,
-     "width": 72,
-     "height": 128
+     "x": 104,
+     "y": 88,
+     "width": 88,
+     "height": 136
     },
     "at": [
      150,
@@ -802,25 +770,25 @@ export const LAYOUT = {
    },
    "escritorio": {
     "rect": {
-     "x": 112,
+     "x": 108,
      "y": 236,
-     "width": 96,
+     "width": 88,
      "height": 64
     },
     "at": [
-     170,
+     180,
      330
     ]
    },
    "cama": {
     "rect": {
-     "x": 528,
-     "y": 116,
-     "width": 176,
-     "height": 184
+     "x": 532,
+     "y": 108,
+     "width": 172,
+     "height": 192
     },
     "at": [
-     610,
+     600,
      330
     ]
    },
@@ -888,10 +856,10 @@ export const LAYOUT = {
   "pozo": {
    "muro": {
     "rect": {
-     "x": 472,
-     "y": 140,
-     "width": 120,
-     "height": 120
+     "x": 480,
+     "y": 160,
+     "width": 112,
+     "height": 100
     },
     "at": [
      500,
@@ -902,10 +870,10 @@ export const LAYOUT = {
   "cripta": {
    "nichos": {
     "rect": {
-     "x": 148,
-     "y": 128,
-     "width": 88,
-     "height": 140
+     "x": 152,
+     "y": 132,
+     "width": 80,
+     "height": 136
     },
     "at": [
      190,
@@ -917,7 +885,7 @@ export const LAYOUT = {
      "x": 292,
      "y": 244,
      "width": 216,
-     "height": 108
+     "height": 116
     },
     "at": [
      400,
@@ -925,6 +893,1147 @@ export const LAYOUT = {
     ]
    }
   }
+ },
+ "detalles": {
+  "patio": {
+   "naranjo": {
+    "rect": {
+     "x": 644,
+     "y": 200,
+     "width": 72,
+     "height": 124
+    },
+    "at": [
+     650,
+     340
+    ]
+   },
+   "banco": {
+    "rect": {
+     "x": 452,
+     "y": 256,
+     "width": 76,
+     "height": 44
+    },
+    "at": [
+     490,
+     330
+    ]
+   },
+   "jaula": {
+    "rect": {
+     "x": 288,
+     "y": 108,
+     "width": 24,
+     "height": 40
+    },
+    "at": [
+     310,
+     320
+    ]
+   },
+   "torre_lejos": {
+    "rect": {
+     "x": 356,
+     "y": 16,
+     "width": 96,
+     "height": 58
+    },
+    "at": [
+     400,
+     330
+    ]
+   },
+   "buganvilla": {
+    "rect": {
+     "x": 92,
+     "y": 96,
+     "width": 188,
+     "height": 36
+    },
+    "at": [
+     180,
+     330
+    ]
+   },
+   "tinajas": {
+    "rect": {
+     "x": 104,
+     "y": 268,
+     "width": 80,
+     "height": 52
+    },
+    "at": [
+     150,
+     330
+    ]
+   },
+   "farol": {
+    "rect": {
+     "x": 532,
+     "y": 104,
+     "width": 24,
+     "height": 44
+    },
+    "at": [
+     540,
+     330
+    ]
+   }
+  },
+  "biblioteca": {
+   "chimenea": {
+    "rect": {
+     "x": 100,
+     "y": 184,
+     "width": 96,
+     "height": 116
+    },
+    "at": [
+     150,
+     330
+    ]
+   },
+   "escudo": {
+    "rect": {
+     "x": 124,
+     "y": 76,
+     "width": 48,
+     "height": 52
+    },
+    "at": [
+     150,
+     330
+    ]
+   },
+   "lampara": {
+    "rect": {
+     "x": 356,
+     "y": 44,
+     "width": 88,
+     "height": 28
+    },
+    "at": [
+     400,
+     350
+    ]
+   },
+   "escalera": {
+    "rect": {
+     "x": 560,
+     "y": 120,
+     "width": 28,
+     "height": 132
+    },
+    "at": [
+     560,
+     330
+    ]
+   },
+   "cesto": {
+    "rect": {
+     "x": 412,
+     "y": 280,
+     "width": 32,
+     "height": 40
+    },
+    "at": [
+     430,
+     330
+    ]
+   },
+   "calavera": {
+    "rect": {
+     "x": 488,
+     "y": 64,
+     "width": 24,
+     "height": 16
+    },
+    "at": [
+     480,
+     330
+    ]
+   },
+   "globo": {
+    "rect": {
+     "x": 224,
+     "y": 40,
+     "width": 32,
+     "height": 40
+    },
+    "at": [
+     290,
+     330
+    ]
+   }
+  },
+  "almazara": {
+   "estante": {
+    "rect": {
+     "x": 112,
+     "y": 136,
+     "width": 144,
+     "height": 36
+    },
+    "at": [
+     190,
+     330
+    ]
+   },
+   "aperos": {
+    "rect": {
+     "x": 300,
+     "y": 108,
+     "width": 44,
+     "height": 100
+    },
+    "at": [
+     320,
+     330
+    ]
+   },
+   "cestas": {
+    "rect": {
+     "x": 260,
+     "y": 268,
+     "width": 84,
+     "height": 48
+    },
+    "at": [
+     300,
+     330
+    ]
+   },
+   "balanza": {
+    "rect": {
+     "x": 476,
+     "y": 144,
+     "width": 48,
+     "height": 52
+    },
+    "at": [
+     500,
+     330
+    ]
+   },
+   "ristras": {
+    "rect": {
+     "x": 156,
+     "y": 44,
+     "width": 88,
+     "height": 32
+    },
+    "at": [
+     200,
+     340
+    ]
+   },
+   "pila": {
+    "rect": {
+     "x": 568,
+     "y": 308,
+     "width": 26,
+     "height": 16
+    },
+    "at": [
+     580,
+     340
+    ]
+   }
+  },
+  "torre": {
+   "catalejo": {
+    "rect": {
+     "x": 484,
+     "y": 216,
+     "width": 56,
+     "height": 88
+    },
+    "at": [
+     510,
+     330
+    ]
+   },
+   "almenara": {
+    "rect": {
+     "x": 624,
+     "y": 224,
+     "width": 40,
+     "height": 80
+    },
+    "at": [
+     640,
+     330
+    ]
+   },
+   "ciguena": {
+    "rect": {
+     "x": 96,
+     "y": 36,
+     "width": 72,
+     "height": 44
+    },
+    "at": [
+     140,
+     330
+    ]
+   },
+   "campana": {
+    "rect": {
+     "x": 116,
+     "y": 136,
+     "width": 32,
+     "height": 36
+    },
+    "at": [
+     140,
+     330
+    ]
+   },
+   "cajas": {
+    "rect": {
+     "x": 260,
+     "y": 260,
+     "width": 84,
+     "height": 46
+    },
+    "at": [
+     300,
+     330
+    ]
+   },
+   "pueblo": {
+    "rect": {
+     "x": 192,
+     "y": 168,
+     "width": 68,
+     "height": 24
+    },
+    "at": [
+     220,
+     330
+    ]
+   },
+   "escombros": {
+    "rect": {
+     "x": 532,
+     "y": 292,
+     "width": 76,
+     "height": 20
+    },
+    "at": [
+     570,
+     330
+    ]
+   }
+  },
+  "jardin": {
+   "banco": {
+    "rect": {
+     "x": 356,
+     "y": 256,
+     "width": 72,
+     "height": 44
+    },
+    "at": [
+     390,
+     330
+    ]
+   },
+   "capitel": {
+    "rect": {
+     "x": 440,
+     "y": 276,
+     "width": 46,
+     "height": 32
+    },
+    "at": [
+     460,
+     330
+    ]
+   },
+   "rosal": {
+    "rect": {
+     "x": 88,
+     "y": 280,
+     "width": 48,
+     "height": 40
+    },
+    "at": [
+     120,
+     330
+    ]
+   },
+   "almendro": {
+    "rect": {
+     "x": 96,
+     "y": 52,
+     "width": 104,
+     "height": 60
+    },
+    "at": [
+     180,
+     330
+    ]
+   },
+   "tumbas": {
+    "rect": {
+     "x": 640,
+     "y": 272,
+     "width": 42,
+     "height": 34
+    },
+    "at": [
+     660,
+     330
+    ]
+   },
+   "minarete": {
+    "rect": {
+     "x": 632,
+     "y": 0,
+     "width": 52,
+     "height": 40
+    },
+    "at": [
+     590,
+     330
+    ]
+   },
+   "ventanal": {
+    "rect": {
+     "x": 380,
+     "y": 168,
+     "width": 40,
+     "height": 56
+    },
+    "at": [
+     400,
+     330
+    ]
+   }
+  },
+  "aposentos": {
+   "reloj": {
+    "rect": {
+     "x": 202,
+     "y": 136,
+     "width": 32,
+     "height": 164
+    },
+    "at": [
+     220,
+     330
+    ]
+   },
+   "aplique": {
+    "rect": {
+     "x": 312,
+     "y": 156,
+     "width": 18,
+     "height": 40
+    },
+    "at": [
+     340,
+     330
+    ]
+   },
+   "mesilla": {
+    "rect": {
+     "x": 504,
+     "y": 228,
+     "width": 32,
+     "height": 72
+    },
+    "at": [
+     510,
+     330
+    ]
+   },
+   "arcon": {
+    "rect": {
+     "x": 636,
+     "y": 276,
+     "width": 56,
+     "height": 38
+    },
+    "at": [
+     640,
+     330
+    ]
+   },
+   "artesonado": {
+    "rect": {
+     "x": 120,
+     "y": 0,
+     "width": 560,
+     "height": 40
+    },
+    "at": [
+     400,
+     360
+    ]
+   }
+  },
+  "pozo": {
+   "mano": {
+    "rect": {
+     "x": 244,
+     "y": 172,
+     "width": 40,
+     "height": 52
+    },
+    "at": [
+     300,
+     380
+    ]
+   },
+   "cubo": {
+    "rect": {
+     "x": 520,
+     "y": 316,
+     "width": 32,
+     "height": 38
+    },
+    "at": [
+     510,
+     370
+    ]
+   },
+   "huesos": {
+    "rect": {
+     "x": 432,
+     "y": 328,
+     "width": 56,
+     "height": 20
+    },
+    "at": [
+     450,
+     370
+    ]
+   },
+   "charco": {
+    "rect": {
+     "x": 272,
+     "y": 352,
+     "width": 56,
+     "height": 16
+    },
+    "at": [
+     340,
+     380
+    ]
+   },
+   "raices": {
+    "rect": {
+     "x": 220,
+     "y": 0,
+     "width": 100,
+     "height": 120
+    },
+    "at": [
+     340,
+     380
+    ]
+   }
+  },
+  "cripta": {
+   "osario": {
+    "rect": {
+     "x": 308,
+     "y": 96,
+     "width": 184,
+     "height": 28
+    },
+    "at": [
+     400,
+     370
+    ]
+   },
+   "oculo": {
+    "rect": {
+     "x": 380,
+     "y": 48,
+     "width": 40,
+     "height": 40
+    },
+    "at": [
+     400,
+     370
+    ]
+   },
+   "urna": {
+    "rect": {
+     "x": 588,
+     "y": 216,
+     "width": 44,
+     "height": 52
+    },
+    "at": [
+     610,
+     330
+    ]
+   },
+   "antorcha": {
+    "rect": {
+     "x": 120,
+     "y": 108,
+     "width": 24,
+     "height": 52
+    },
+    "at": [
+     140,
+     330
+    ]
+   },
+   "pebetero": {
+    "rect": {
+     "x": 252,
+     "y": 300,
+     "width": 24,
+     "height": 36
+    },
+    "at": [
+     240,
+     370
+    ]
+   },
+   "candelabro": {
+    "rect": {
+     "x": 540,
+     "y": 176,
+     "width": 24,
+     "height": 124
+    },
+    "at": [
+     570,
+     330
+    ]
+   },
+   "charco": {
+    "rect": {
+     "x": 448,
+     "y": 408,
+     "width": 56,
+     "height": 16
+    },
+    "at": [
+     480,
+     430
+    ]
+   }
+  }
+ },
+ "ambiente": {
+  "patio": [
+   {
+    "file": "bandera.png",
+    "frames": 4,
+    "speed": 150,
+    "x": 428,
+    "y": 20
+   },
+   {
+    "file": "pajaro.png",
+    "frames": 4,
+    "speed": 160,
+    "x": -20,
+    "y": 44,
+    "moveTo": [
+     840,
+     20
+    ],
+    "moveSpeed": 92,
+    "hide": "noche"
+   },
+   {
+    "file": "pajaro.png",
+    "frames": 4,
+    "speed": 160,
+    "x": 840,
+    "y": 68,
+    "moveTo": [
+     -40,
+     48
+    ],
+    "moveSpeed": 68,
+    "hide": "noche"
+   },
+   {
+    "file": "chorro.png",
+    "frames": 4,
+    "speed": 110,
+    "x": 400,
+    "y": 370
+   },
+   {
+    "file": "brillo.png",
+    "frames": 4,
+    "speed": 260,
+    "x": 400,
+    "y": 396
+   },
+   {
+    "file": "gato.png",
+    "frames": 4,
+    "speed": 700,
+    "x": 490,
+    "y": 277
+   },
+   {
+    "file": "canario.png",
+    "frames": 2,
+    "speed": 420,
+    "x": 300,
+    "y": 140,
+    "hide": "noche"
+   },
+   {
+    "file": "murcielago.png",
+    "frames": 4,
+    "speed": 90,
+    "x": -20,
+    "y": 60,
+    "moveTo": [
+     840,
+     88
+    ],
+    "moveSpeed": 140,
+    "show": "noche"
+   },
+   {
+    "file": "fg_patio.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "biblioteca": [
+   {
+    "file": "fuego.png",
+    "frames": 4,
+    "speed": 120,
+    "x": 148,
+    "y": 300
+   },
+   {
+    "file": "velas.png",
+    "frames": 4,
+    "speed": 140,
+    "x": 400,
+    "y": 50
+   },
+   {
+    "file": "polvo.png",
+    "frames": 6,
+    "speed": 260,
+    "x": 600,
+    "y": 392,
+    "hide": "noche"
+   },
+   {
+    "file": "fg_vela.png",
+    "frames": 4,
+    "speed": 130,
+    "x": 303,
+    "y": 407
+   },
+   {
+    "file": "fg_biblioteca.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "almazara": [
+   {
+    "file": "raton.png",
+    "frames": 2,
+    "speed": 90,
+    "x": 700,
+    "y": 314,
+    "moveTo": [
+     264,
+     314
+    ],
+    "moveSpeed": 128
+   },
+   {
+    "file": "gota.png",
+    "frames": 6,
+    "speed": 150,
+    "x": 602,
+    "y": 304
+   },
+   {
+    "file": "polvo.png",
+    "frames": 6,
+    "speed": 260,
+    "x": 340,
+    "y": 400,
+    "hide": "noche"
+   },
+   {
+    "file": "fg_almazara.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "torre": [
+   {
+    "file": "ciguena.png",
+    "frames": 4,
+    "speed": 600,
+    "x": 132,
+    "y": 74
+   },
+   {
+    "file": "bandera.png",
+    "frames": 4,
+    "speed": 140,
+    "x": 212,
+    "y": 100
+   },
+   {
+    "file": "pajaro.png",
+    "frames": 4,
+    "speed": 160,
+    "x": -20,
+    "y": 80,
+    "moveTo": [
+     840,
+     52
+    ],
+    "moveSpeed": 80,
+    "hide": "noche"
+   },
+   {
+    "file": "pajaro.png",
+    "frames": 4,
+    "speed": 160,
+    "x": 840,
+    "y": 116,
+    "moveTo": [
+     -40,
+     100
+    ],
+    "moveSpeed": 60,
+    "hide": "noche"
+   },
+   {
+    "file": "paloma.png",
+    "frames": 4,
+    "speed": 380,
+    "x": 184,
+    "y": 340,
+    "hide": "noche"
+   },
+   {
+    "file": "fuego.png",
+    "frames": 4,
+    "speed": 120,
+    "x": 644,
+    "y": 238,
+    "show": "noche"
+   },
+   {
+    "file": "murcielago.png",
+    "frames": 4,
+    "speed": 90,
+    "x": 840,
+    "y": 120,
+    "moveTo": [
+     -40,
+     80
+    ],
+    "moveSpeed": 160,
+    "show": "noche"
+   },
+   {
+    "file": "fg_torre.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "jardin": [
+   {
+    "file": "pozo_brocal.png",
+    "frames": 1,
+    "speed": 160,
+    "x": 242,
+    "y": 396
+   },
+   {
+    "file": "agua.png",
+    "frames": 4,
+    "speed": 140,
+    "x": 240,
+    "y": 268
+   },
+   {
+    "file": "mariposa.png",
+    "frames": 2,
+    "speed": 160,
+    "x": 120,
+    "y": 336,
+    "moveTo": [
+     500,
+     300
+    ],
+    "moveSpeed": 44,
+    "hide": "noche"
+   },
+   {
+    "file": "mariposa.png",
+    "frames": 2,
+    "speed": 190,
+    "x": 660,
+    "y": 380,
+    "moveTo": [
+     300,
+     352
+    ],
+    "moveSpeed": 36,
+    "hide": "noche"
+   },
+   {
+    "file": "pajaro.png",
+    "frames": 4,
+    "speed": 160,
+    "x": -20,
+    "y": 60,
+    "moveTo": [
+     840,
+     88
+    ],
+    "moveSpeed": 76,
+    "hide": "noche"
+   },
+   {
+    "file": "luciernagas.png",
+    "frames": 6,
+    "speed": 420,
+    "x": 400,
+    "y": 420,
+    "show": "noche"
+   },
+   {
+    "file": "ojos.png",
+    "frames": 6,
+    "speed": 700,
+    "x": 658,
+    "y": 26,
+    "show": "noche"
+   },
+   {
+    "file": "fg_jardin.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "aposentos": [
+   {
+    "file": "pendulo.png",
+    "frames": 4,
+    "speed": 260,
+    "x": 218,
+    "y": 276
+   },
+   {
+    "file": "llama1.png",
+    "frames": 4,
+    "speed": 120,
+    "x": 244,
+    "y": 172
+   },
+   {
+    "file": "llama1.png",
+    "frames": 4,
+    "speed": 140,
+    "x": 320,
+    "y": 172
+   },
+   {
+    "file": "llama1.png",
+    "frames": 4,
+    "speed": 130,
+    "x": 156,
+    "y": 242
+   },
+   {
+    "file": "fg_velas3.png",
+    "frames": 4,
+    "speed": 120,
+    "x": 703,
+    "y": 330
+   },
+   {
+    "file": "polvo.png",
+    "frames": 6,
+    "speed": 260,
+    "x": 220,
+    "y": 400,
+    "hide": "noche"
+   },
+   {
+    "file": "fg_aposentos.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ],
+  "pozo": [
+   {
+    "file": "gota.png",
+    "frames": 6,
+    "speed": 140,
+    "x": 300,
+    "y": 360
+   },
+   {
+    "file": "onda.png",
+    "frames": 6,
+    "speed": 140,
+    "x": 300,
+    "y": 364
+   },
+   {
+    "file": "ojos.png",
+    "frames": 6,
+    "speed": 650,
+    "x": 584,
+    "y": 344
+   },
+   {
+    "file": "polvo.png",
+    "frames": 6,
+    "speed": 260,
+    "x": 400,
+    "y": 340
+   },
+   {
+    "file": "murcielago.png",
+    "frames": 4,
+    "speed": 90,
+    "x": 240,
+    "y": 40,
+    "moveTo": [
+     580,
+     68
+    ],
+    "moveSpeed": 120
+   }
+  ],
+  "cripta": [
+   {
+    "file": "llama1.png",
+    "frames": 4,
+    "speed": 110,
+    "x": 248,
+    "y": 182
+   },
+   {
+    "file": "llama1.png",
+    "frames": 4,
+    "speed": 130,
+    "x": 552,
+    "y": 182
+   },
+   {
+    "file": "fuego_s.png",
+    "frames": 4,
+    "speed": 120,
+    "x": 132,
+    "y": 126
+   },
+   {
+    "file": "fuego_s.png",
+    "frames": 4,
+    "speed": 110,
+    "x": 668,
+    "y": 126
+   },
+   {
+    "file": "humo.png",
+    "frames": 4,
+    "speed": 200,
+    "x": 264,
+    "y": 304
+   },
+   {
+    "file": "humo.png",
+    "frames": 4,
+    "speed": 230,
+    "x": 536,
+    "y": 304
+   },
+   {
+    "file": "niebla.png",
+    "frames": 1,
+    "speed": 160,
+    "x": -160,
+    "y": 432,
+    "moveTo": [
+     960,
+     424
+    ],
+    "moveSpeed": 18
+   },
+   {
+    "file": "niebla.png",
+    "frames": 1,
+    "speed": 160,
+    "x": 520,
+    "y": 448,
+    "moveTo": [
+     -280,
+     440
+    ],
+    "moveSpeed": 12
+   },
+   {
+    "file": "murcielago.png",
+    "frames": 4,
+    "speed": 90,
+    "x": 840,
+    "y": 68,
+    "moveTo": [
+     -40,
+     92
+    ],
+    "moveSpeed": 148
+   },
+   {
+    "file": "gota.png",
+    "frames": 6,
+    "speed": 160,
+    "x": 474,
+    "y": 416
+   },
+   {
+    "file": "onda.png",
+    "frames": 6,
+    "speed": 160,
+    "x": 474,
+    "y": 420
+   },
+   {
+    "file": "fg_cripta.png",
+    "frames": 1,
+    "speed": 1000,
+    "x": 400,
+    "y": 460
+   }
+  ]
  },
  "centro": {
   "patio": [
@@ -941,7 +2050,7 @@ export const LAYOUT = {
   ],
   "torre": [
    480,
-   340
+   350
   ],
   "jardin": [
    420,
@@ -956,18 +2065,18 @@ export const LAYOUT = {
    390
   ],
   "cripta": [
-   220,
+   200,
    390
   ]
  },
  "fantasma": {
   "cripta": [
-   552,
-   380
+   580,
+   388
   ],
   "cripta_at": [
-   500,
-   380
+   530,
+   390
   ]
  },
  "inicio": [

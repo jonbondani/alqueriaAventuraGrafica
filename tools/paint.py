@@ -36,9 +36,11 @@ class P:
     def line(s,pts,col,w=1,a=255,blur=0):
         if a==255 and not blur: s._line(ImageDraw.Draw(s.im),pts,tuple(col)+(255,),w)
         else: s.put(s.mask(line=pts,width=w,blur=blur),col,a)
-    def lines(s,segs,col,w=.5,a=255):
+    def lines(s,segs,col,w=.5,a=255,clip=None):
         m=Image.new('L',s.im.size,0); d=ImageDraw.Draw(m)
         for g in segs: d.line(s.K(g),fill=255,width=max(1,int(round(w*s.ss))))
+        if clip is not None:
+            from PIL import ImageChops; m=ImageChops.multiply(m,s.mask(clip))
         s.put(m,col,a)
     def grad(s,pts,c0,c1,horizontal=False,a=255,ell=None):
         m=s.mask(pts,ell=ell); W,H=s.im.size
@@ -54,7 +56,7 @@ class P:
         n=r.rand(s.im.size[1]//c+1,s.im.size[0]//c+1).astype(np.float32)
         n=np.repeat(np.repeat(n,c,0),c,1)[:s.im.size[1],:s.im.size[0]]
         a=np.asarray(s.im).astype(np.float32); a[...,:3]+=(m*(n-.5)*2*amt)[...,None]; s.im=Image.fromarray(np.clip(a,0,255).astype(np.uint8),'RGBA')
-    def bricks(s,x0,y0,x1,y1,bw,bh,col,a=90,w=.5):
+    def bricks(s,x0,y0,x1,y1,bw,bh,col,a=90,w=.5,clip=None):
         g=[]; j=0; y=y0
         while y<=y1:
             g.append([(x0,y),(x1,y)]); x=x0+(bw/2 if j%2 else 0)
@@ -62,7 +64,7 @@ class P:
                 if y+bh<=y1+.1: g.append([(x,y),(x,min(y1,y+bh))])
                 x+=bw
             y+=bh; j+=1
-        s.lines(g,col,w,a)
+        s.lines(g,col,w,a,clip)
     def grade(s,mult,add=(0,0,0)):
         a=np.asarray(s.im).astype(np.float32); a[...,:3]=a[...,:3]*np.array(mult)+np.array(add); s.im=Image.fromarray(np.clip(a,0,255).astype(np.uint8),'RGBA')
     def vignette(s,amt=.35):
@@ -144,3 +146,7 @@ def moon(p,cx,cy,r,night=None):
     from PIL import ImageChops
     p.ell(cx,cy,r*2.4,r*2.4,(150,170,255),40,blur=r)
     p.put(ImageChops.subtract(p.mask(ell=(cx,cy,r,r)),p.mask(ell=(cx+r*.5,cy-r*.12,r*.88,r*.88))),(250,246,214))
+
+def soft(p,step=44):
+    """Sprite translúcido (humo, polvo, niebla): conserva el alfa por niveles"""
+    a=np.asarray(p.im.resize((p.w,p.h),Image.BOX)).copy(); a[...,3]=(a[...,3]//step)*step; return a

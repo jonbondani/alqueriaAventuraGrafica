@@ -122,6 +122,9 @@ export interface AmbientAnimationConfig {
   moveTo?: Point;
   moveSpeed?: number;
   loopMove?: boolean;
+  /** Solo se dibuja con este flag activo / inactivo (animales de día, luciérnagas de noche...) */
+  showFlag?: string;
+  hideFlag?: string;
 }
 
 export interface SaveGameSlot {
